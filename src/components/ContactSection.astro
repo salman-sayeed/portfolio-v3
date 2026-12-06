@@ -1,16 +1,18 @@
 ---
 import Icon, { type IconName } from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import { brandHover, type BrandKey } from '../lib/brands';
 import { site } from '../data/site';
 
 const social = (label: string) => site.socials.find((s) => s.label === label)?.href;
 // Shown value = the URL without the scheme and "www.", e.g. linkedin.com/in/salmansayeed25
 const pretty = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-type Card = { label: string; value: string; href: string; icon: IconName; external: boolean; copy?: string };
+type Card = { label: string; value: string; href: string; icon?: IconName; brand?: BrandKey; external: boolean; copy?: string };
 const cards = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: 'mail', external: false, copy: site.email },
-  social('LinkedIn') && { label: 'LinkedIn', value: pretty(social('LinkedIn')!), href: social('LinkedIn')!, icon: 'linkedin', external: true },
-  social('GitHub') && { label: 'GitHub', value: pretty(social('GitHub')!), href: social('GitHub')!, icon: 'github', external: true },
+  social('LinkedIn') && { label: 'LinkedIn', value: pretty(social('LinkedIn')!), href: social('LinkedIn')!, brand: 'linkedin', external: true },
+  social('GitHub') && { label: 'GitHub', value: pretty(social('GitHub')!), href: social('GitHub')!, brand: 'github', external: true },
   { label: 'Resume', value: 'PDF', href: site.resume, icon: 'file', external: true },
 ].filter(Boolean) as Card[];
 ---
@@ -31,10 +33,11 @@ const cards = [
         cards.map((c) => (
           <li
             data-reveal
+            style={`--hover:${c.brand ? brandHover(c.brand) : 'var(--color-text)'}`}
             class="contact-card group relative flex items-center gap-4 rounded-xl border border-border bg-surface p-5 transition-colors duration-200 focus-within:border-muted/60 hover:border-muted/60 md:p-6"
           >
-            <span class="hidden size-11 shrink-0 items-center sm:flex justify-center rounded-full border border-border text-muted transition-colors duration-200 group-hover:text-text">
-              <Icon name={c.icon} />
+            <span class="hidden size-11 shrink-0 items-center sm:flex justify-center rounded-full border border-border text-muted transition-colors duration-200 group-hover:border-(--hover) group-hover:text-(--hover)">
+              {c.brand ? <BrandIcon brand={c.brand} /> : <Icon name={c.icon!} />}
             </span>
             <div class="flex min-w-0 flex-1 flex-col gap-0.5">
               <span class="font-mono text-xs text-muted">{c.label}</span>

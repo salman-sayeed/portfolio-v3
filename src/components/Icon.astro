@@ -1,12 +1,10 @@
 ---
 // Small outline UI icons (24×24, 1.75 stroke, currentColor). Decorative: always aria-hidden;
 // the link or button around the icon carries the accessible name.
-// GitHub/LinkedIn/ResearchGate/social names are temporary generic stand-ins until the
-// icons pass swaps them for BrandIcon (simple-icons).
+// Brand logos live in BrandIcon.astro.
 export type IconName =
   | 'globe' | 'link' | 'arrow-right' | 'arrow-up-right' | 'arrow-up' | 'copy' | 'check'
-  | 'file' | 'mail' | 'external'
-  | 'github' | 'linkedin' | 'researchgate' | 'instagram' | 'whatsapp' | 'facebook';
+  | 'file' | 'mail' | 'external' | 'braces';
 
 interface Props {
   name: IconName;
@@ -27,13 +25,7 @@ const paths: Record<IconName, string> = {
   file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   external: '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
-  // Stand-ins (replaced by brand icons in the icons pass)
-  github: '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/>',
-  linkedin: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/>',
-  researchgate: '<path d="M4 5a1 1 0 0 1 1-1h5a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 5a1 1 0 0 0-1-1h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
-  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>',
-  whatsapp: '<path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/>',
-  facebook: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14a5.5 5.5 0 0 1 3 5"/>',
+  braces: '<path d="M8 4H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 4h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/>',
 };
 ---
 

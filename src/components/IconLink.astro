@@ -1,19 +1,22 @@
 ---
-// Round icon-only link (border + muted icon). On hover/focus the icon and border take
-// the hover colour: "accent" (signal red) or "text" (for brands too dark for the bg, e.g. GitHub).
+// Round icon-only link (border + muted icon). On hover/focus the icon and border take the
+// hover colour: a brand's colour (see brandHover in src/lib/brands.ts), "accent" (signal red)
+// or "text".
 import Icon, { type IconName } from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import { brandHover, type BrandKey } from '../lib/brands';
 
-interface Props {
+type Props = {
   href: string;
   label: string; // accessible name, e.g. "GitHub: Applicliq"
-  icon: IconName;
   size?: 36 | 40;
-  hover?: 'accent' | 'text';
   external?: boolean;
   class?: string;
-}
+} & ({ brand: BrandKey; icon?: never; hover?: never } | { brand?: never; icon: IconName; hover?: 'accent' | 'text' });
 
-const { href, label, icon, size = 40, hover = 'accent', external = true, class: className } = Astro.props;
+const { href, label, icon, brand, size = 40, hover = 'accent', external = true, class: className } = Astro.props;
+const colour = brand ? brandHover(brand) : hover === 'accent' ? 'var(--color-accent)' : 'var(--color-text)';
+const glyph = size === 40 ? 18 : 16;
 ---
 
 <a
@@ -22,14 +25,13 @@ const { href, label, icon, size = 40, hover = 'accent', external = true, class: 
   title={label}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener' : undefined}
+  style={`--hover:${colour}`}
   class:list={[
-    'icon-link inline-flex shrink-0 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200',
+    'inline-flex shrink-0 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200',
+    'hover:border-(--hover) hover:text-(--hover) focus-visible:border-(--hover) focus-visible:text-(--hover)',
     size === 40 ? 'size-10' : 'size-9',
-    hover === 'accent'
-      ? 'hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent'
-      : 'hover:border-text hover:text-text focus-visible:border-text focus-visible:text-text',
     className,
   ]}
 >
-  <Icon name={icon} size={size === 40 ? 18 : 16} />
+  {brand ? <BrandIcon brand={brand} size={glyph} /> : <Icon name={icon!} size={glyph} />}
 </a>

@@ -48,7 +48,7 @@ const statusClass = {
                 <p class="text-[15px] text-muted">{p.venue}</p>
                 {(p.researchgate || p.link) && (
                   <div class="mt-1 flex items-center gap-2">
-                    {p.researchgate && <IconLink href={p.researchgate} label={`ResearchGate: ${p.title}`} icon="researchgate" />}
+                    {p.researchgate && <IconLink href={p.researchgate} label={`ResearchGate: ${p.title}`} brand="researchgate" />}
                     {p.link && <IconLink href={p.link} label={`Publisher page: ${p.title}`} icon="link" />}
                   </div>
                 )}
