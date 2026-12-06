@@ -4,7 +4,11 @@
 //   [data-hero-char]  name letters, rise from behind their line's mask, blur → sharp
 //   [data-hero-fade]  hero text/buttons/status card, fade + rise after the name
 //   [data-hero-photo] hero image, scale 1.06 → 1
+//   [data-stack]      Selected work: sticky stacking cards (desktop only)
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 
@@ -30,5 +34,37 @@ if (root.classList.contains('motion')) {
     tl.to(chars, { yPercent: 0, filter: 'blur(0px)', duration: 0.5, stagger: 0.03, clearProps: 'filter' }, 0)
       .to(fades, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, clearProps: 'transform' }, 0.2); // last fade ends at 0.85s
     if (photo) tl.to(photo, { scale: 1, duration: 0.9, ease: 'power2.out', clearProps: 'transform' }, 0);
+  }
+
+  // ---------- Selected work: stacking cards ----------
+  // Each card sticks below the navbar; while the next one slides up over it, the
+  // covered card scales to 0.94 and dims (scrubbed to scroll, so it reverses cleanly).
+  // Desktop only, and only when every card fits on screen; otherwise a normal list.
+  const stack = document.querySelector<HTMLElement>('[data-stack]');
+  if (stack) {
+    gsap.matchMedia().add('(min-width: 1024px)', () => {
+      const items = gsap.utils.toArray<HTMLElement>('[data-stack-item]', stack);
+      const navH = parseFloat(getComputedStyle(root).getPropertyValue('--nav-h')) * 16;
+      const top = navH + 24;
+      const fits = items.every((item) => item.offsetHeight <= window.innerHeight - top - 24);
+      if (items.length < 2 || !fits) return;
+
+      stack.style.setProperty('--stack-top', `${top}px`);
+      stack.classList.add('stack-on');
+
+      items.slice(0, -1).forEach((item, i) => {
+        const card = item.querySelector<HTMLElement>('[data-stack-card]')!;
+        const dim = item.querySelector<HTMLElement>('[data-stack-dim]')!;
+        gsap
+          .timeline({
+            scrollTrigger: { trigger: items[i + 1], start: 'top bottom', end: `top ${top}px`, scrub: true },
+          })
+          .to(card, { scale: 0.94, ease: 'none' }, 0)
+          .to(dim, { opacity: 0.6, ease: 'none' }, 0);
+      });
+
+      // Undo when leaving the desktop breakpoint (matchMedia reverts the tweens itself)
+      return () => stack.classList.remove('stack-on');
+    });
   }
 }

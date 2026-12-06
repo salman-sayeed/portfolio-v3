@@ -94,6 +94,13 @@ html.lenis { scroll-behavior: auto; }
   ::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: var(--ease-in-out-soft); }
 }
 
+/* Selected work: stacking cards (enabled by motion.ts on desktop when the cards fit the screen) */
+.stack-on .stack-item {
+  position: sticky;
+  top: var(--stack-top);
+}
+.stack-on .stack-card { transform-origin: 50% 0; will-change: transform; }
+
 /* Signature moment: hovering "Available" lights up the traffic light in the photo */
 .light-glow {
   position: absolute;
