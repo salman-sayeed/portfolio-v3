@@ -3,7 +3,8 @@ export const site = {
   name: 'Salman Sayeed',
   role: 'Full-Stack Engineer',
   tagline: 'I build fast, full-stack modern web applications with clean UI on the front, solid backend underneath.',
-  available: true, // shows "Available for hire" in the hero
+  available: true, // shows the status row in the hero card
+  statusText: 'Available',
   timezone: 'Asia/Dhaka',
   location: 'Dhaka, Bangladesh',
   email: 'ss.salmansayeed@gmail.com',

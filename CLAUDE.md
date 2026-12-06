@@ -46,17 +46,18 @@ Also follow AGENTS.md (dev server in background mode, Astro docs links).
 - Text-roll duration: 220ms (`.roll > span` in global.css).
 
 ## Design tokens (defined in `src/styles/global.css` @theme; use the Tailwind classes, no raw hex)
-Warm monochrome base, one primary accent, one secondary accent. No other colours, no gradients.
+Warm monochrome base, one primary accent, one secondary accent, plus the green status dot. No other colours, no gradients.
 bg #0E0E0C · surface #171715 · border #2A2A27 · text #EDEBE6 · muted #8A8780
 accent #E5484D (signal red: primary CTA, link hover, focus ring, "In progress"; max 1–2 per screen, never body text)
-accent-2 #D4B483 (sand: tags, small labels, "Available for hire" dot, "Completed" badge)
+accent-2 #D4B483 (sand: tags, small labels, "Completed" badge)
+available #4CC38A (green: only the "Available" status dot in the hero card)
 Type badges (Client / Own product / Open-source / Personal) are neutral: border + muted text.
 Fonts: Satoshi (self-hosted from Fontshare, woff2 in `src/assets/fonts`) for everything;
 JetBrains Mono only for small metadata (dates, clock, tags). No mono section titles, no `01 //` labels, no fake terminal UI.
 
 ## Hero (keep from v2, improved)
 - Black-and-white Dhaka street photo with the red traffic light kept in colour, photo credit under it.
-- Status card: "Available for hire" (sand dot) + live Dhaka local time.
+- Status card: "Available" (green dot, text from `site.statusText`) + live Dhaka local time.
 - One role line, taken from `site.role` in `src/data/site.ts`. No typewriter.
 - Hero content must be visible without JavaScript; animation only enhances it.
 
@@ -64,7 +65,7 @@ JetBrains Mono only for small metadata (dates, clock, tags). No mono section tit
 - Hero: name reveals line by line (mask slide-up), then role and buttons fade in; photo eases from 1.06 to 1 scale. ≤ 900ms total.
 - Section/card reveals run once, 12–16px travel, short stagger. Never re-animate on scroll up.
 - Project cards: screenshot clip-path wipe on enter; hover = small lift + image scale 1.03.
-- Signature moment: hovering "Available for hire" makes the traffic light glow.
+- Signature moment: hovering "Available" makes the traffic light glow.
 - Banned: typewriter text, count-up stats, cursor followers, parallax everywhere, scroll-jacking.
 - Every animation has a `prefers-reduced-motion` fallback.
 

@@ -25,7 +25,7 @@ const lastName = rest.join(' ');
       <div class="mt-2 flex flex-wrap gap-3">
         <a
           href="#work"
-          class="roll-trigger roll-same inline-flex rounded-lg bg-accent px-[22px] py-3.5 font-semibold text-bg"
+          class="roll-trigger roll-same inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[15px] leading-6 font-bold border-accent bg-accent text-bg"
         >
           <TextRoll text="See my work" />
         </a>
@@ -33,7 +33,7 @@ const lastName = rest.join(' ');
           href={site.resume}
           target="_blank"
           rel="noopener"
-          class="roll-trigger inline-flex rounded-lg border border-border px-[22px] py-3.5 font-medium transition-colors duration-200 hover:border-accent focus-visible:border-accent"
+          class="roll-trigger inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[15px] leading-6 font-bold border-border transition-colors duration-200 hover:border-accent focus-visible:border-accent"
         >
           <TextRoll text="Resume" />
         </a>
@@ -65,8 +65,8 @@ const lastName = rest.join(' ');
             <div class="flex items-center justify-between gap-3">
               <dt class="text-xs text-muted">Status</dt>
               <dd class="flex items-center gap-2 text-[13px]">
-                <span class="size-2 rounded-full bg-accent-2" aria-hidden="true" />
-                Available for hire
+                <span class="size-2 rounded-full bg-available" aria-hidden="true" />
+                {site.statusText}
               </dd>
             </div>
           )

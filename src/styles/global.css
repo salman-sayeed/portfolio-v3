@@ -8,7 +8,8 @@
   --color-text: #EDEBE6;
   --color-muted: #8A8780;
   --color-accent: #E5484D;   /* signal red: CTA, link hover, focus, "In progress" */
-  --color-accent-2: #D4B483; /* sand: tags, labels, "Completed", available dot */
+  --color-accent-2: #D4B483; /* sand: tags, labels, "Completed" */
+  --color-available: #4CC38A; /* green: the "Available" status dot only */
 
   /* --font-satoshi / --font-jetbrains come from the Fonts API (astro.config.mjs) */
   --font-sans: var(--font-satoshi); /* fallbacks are set in astro.config.mjs */
