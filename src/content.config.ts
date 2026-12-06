@@ -12,6 +12,8 @@ const work = defineCollection({
       status: z.enum(['completed', 'in-progress']),
       role: z.string(),
       year: z.string(),
+      // Tabs on /work. A project can be in more than one.
+      categories: z.array(z.enum(['web', 'devops', 'ai-automation', 'networking'])).min(1),
       stack: z.array(z.string()),
       highlights: z.array(z.string()).length(3), // exactly 3 proof points
       cover: image().optional(),

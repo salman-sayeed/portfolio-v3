@@ -5,6 +5,7 @@ type: open-source
 status: completed
 role: Solo developer
 year: "2026"
+categories: [web, ai-automation]
 stack: [TypeScript, Svelte, Web Crypto, Google OAuth]
 highlights:
   - One-click save from any job posting

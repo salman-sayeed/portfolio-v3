@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
 import { nav } from '../data/nav';
 ---
 
 <BaseLayout>
+  <Hero />
   <!-- Placeholders so the navbar can be tested; each is replaced by its real section in later steps. -->
   <div class="mx-auto max-w-6xl px-5 md:px-8">
-    <section class="flex min-h-[70vh] items-center">
-      <p class="font-mono text-xs text-muted">Hero (step 2)</p>
-    </section>
     {
       nav.map((item) => (
         <section id={item.id} class="min-h-[80vh] border-t border-border py-16">

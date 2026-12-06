@@ -57,6 +57,8 @@
   .roll-trigger:focus-visible .roll > span {
     transform: translateY(-100%);
   }
+  /* On a red button the rolled-in copy keeps the button's text colour */
+  .roll-same .roll > span + span { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -67,4 +69,6 @@
   .roll-trigger:focus-visible .roll > span { transform: none; }
   .roll-trigger:hover .roll > span:first-child,
   .roll-trigger:focus-visible .roll > span:first-child { color: var(--color-accent); }
+  .roll-same:hover .roll > span:first-child,
+  .roll-same:focus-visible .roll > span:first-child { color: inherit; }
 }

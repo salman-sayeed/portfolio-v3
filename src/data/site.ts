@@ -1,14 +1,16 @@
 // Site-wide settings. Edit this file to change your tagline, status or links.
 export const site = {
   name: 'Salman Sayeed',
-  role: 'Full-stack developer in Dhaka.',
-  tagline: 'I build fast, full-stack web applications: clean UI on the front, solid backend underneath.',
+  role: 'Full-Stack Engineer',
+  tagline: 'I build fast, full-stack modern web applications with clean UI on the front, solid backend underneath.',
   available: true, // shows "Available for hire" in the hero
   timezone: 'Asia/Dhaka',
   location: 'Dhaka, Bangladesh',
   email: 'ss.salmansayeed@gmail.com',
   resume: '/Salman_Sayeed_Resume.pdf', // the PDF lives in public/
+  heroGreeting: "Hello, I'm", // shown in capitals above the name
   heroPhotoCredit: 'Evan Sarkar Fahim',
+  heroPhotoAlt: 'Black-and-white Dhaka street full of traffic, with one red traffic light lit above the road.',
   // Shown in the footer in this order.
   socials: [
     { label: 'GitHub', href: 'https://github.com/salman-sayeed' },

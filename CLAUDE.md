@@ -24,11 +24,16 @@ Also follow AGENTS.md (dev server in background mode, Astro docs links).
 
 ## Pages and section order
 - `/`: Hero → Work → Experience → Skills → Education & Research → About → Contact
+- `/work`: all projects with filter tabs: All · Web Apps · DevOps & Cloud · AI/ML & Automation · Networking.
+  Tabs come from the `categories` field; a tab with no projects is hidden. Compact card grid
+  (2 columns desktop, 1 on phones). Without JS every project shows; JS filters in place and
+  keeps the tab in the URL (`/work?tab=devops`) so it can be shared. Homepage Work section ends
+  with a "View all work →" link to `/work`.
 - `/work/[slug]`: case study (Overview, The problem, What I built, Hard parts, Results, What I'd do next)
 - Sticky navbar: logo, Work, Experience, Skills, Education, About, Contact + Resume button.
   Smooth-scrolls to sections (Lenis), highlights the current section, collapses to a menu on phones.
 - Nav hover = "text roll": two stacked copies of the label in an overflow-hidden box; on hover both
-  slide up 100% (~350ms, ease-in-out) so the second copy (accent red) rolls in. Pure CSS,
+  slide up 100% (220ms, ease-in-out) so the second copy (accent red) rolls in. Pure CSS,
   second copy `aria-hidden="true"`, no movement under reduced motion.
 
 ## Locked specs (match these exactly; they came from reviewing the mockup)
@@ -52,7 +57,7 @@ JetBrains Mono only for small metadata (dates, clock, tags). No mono section tit
 ## Hero (keep from v2, improved)
 - Black-and-white Dhaka street photo with the red traffic light kept in colour, photo credit under it.
 - Status card: "Available for hire" (sand dot) + live Dhaka local time.
-- One role line ("Full-stack developer in Dhaka."). No typewriter.
+- One role line, taken from `site.role` in `src/data/site.ts`. No typewriter.
 - Hero content must be visible without JavaScript; animation only enhances it.
 
 ## Motion rules
