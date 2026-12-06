@@ -42,8 +42,14 @@ import { site } from '../data/site';
 
     <!-- Text + stats (open: a hairline above each number, no boxes) -->
     <div class="flex min-w-0 flex-col gap-10">
-      <div class="flex max-w-[65ch] flex-col gap-4 text-lg leading-[1.65] text-muted">
-        {about.paragraphs.map((p, i) => <p class:list={[i === 0 && 'text-text']}>{p}</p>)}
+      <div class="flex max-w-[65ch] flex-col gap-6">
+        <p class="text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em]">
+          <span class="block">{about.headline[0]}</span>
+          <span class="block text-muted">{about.headline[1]}</span>
+        </p>
+        <div class="flex flex-col gap-4 text-lg leading-[1.65] text-muted">
+          {about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
       </div>
       {
         about.stats.length > 0 && (

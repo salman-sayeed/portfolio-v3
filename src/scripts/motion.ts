@@ -7,7 +7,6 @@
 //   [data-heading-line] section headings, slide up from behind their own line, once
 //   [data-stack]      Selected work: sticky stacking cards (desktop only)
 //   [data-timeline]   Education: line draws with scroll (scrubbed), dots fill red and entries appear when reached
-//   [data-magnetic]   Skills tiles lean up to 6px toward the cursor (mouse only)
 //   [data-count]      About stats count up from 0 once when visible (the only count-up)
 //   [data-footer]     footer curtain: fixed behind the page, revealed at the end; wordmark letters slide up
 import { gsap } from 'gsap';
@@ -135,28 +134,6 @@ if (root.classList.contains('motion')) {
         start: 'center 70%',
         onEnter: () => entry.classList.add('reached'),
         onLeaveBack: () => entry.classList.remove('reached'),
-      });
-    });
-  }
-
-  // ---------- Skills: magnetic tiles ----------
-  // Only with a real mouse; touch screens have no hover to pull toward.
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const MAX = 6; // px
-    gsap.utils.toArray<HTMLElement>('[data-magnetic]').forEach((tile) => {
-      const toX = gsap.quickTo(tile, 'x', { duration: 0.3, ease });
-      const toY = gsap.quickTo(tile, 'y', { duration: 0.3, ease });
-      tile.addEventListener('pointermove', (e) => {
-        const r = tile.getBoundingClientRect();
-        // -1 … 1 from the tile's centre to its edge
-        const dx = gsap.utils.clamp(-1, 1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2));
-        const dy = gsap.utils.clamp(-1, 1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2));
-        toX(dx * MAX);
-        toY(dy * MAX);
-      });
-      tile.addEventListener('pointerleave', () => {
-        toX(0);
-        toY(0);
       });
     });
   }
