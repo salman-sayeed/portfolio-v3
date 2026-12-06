@@ -1,7 +1,7 @@
 ---
 title: Crossbow Fit
 summary: Online store and back office for a Bangladeshi clothing brand, built for phones on slow mobile data.
-type: own-product
+type: client
 status: completed
 role: "TODO: your role"
 year: "2026"

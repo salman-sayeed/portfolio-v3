@@ -32,6 +32,18 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-satoshi" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-jetbrains" />
+    <!--
+      Motion gate: only when JS runs and reduced motion is off does the page get the
+      "motion" class, which lets CSS hide the parts that animate in (no flash before GSAP).
+      "motion-ready" is added by src/scripts/motion.ts; the timer is a safety net so
+      content can never stay hidden if a script fails.
+    -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(() => document.documentElement.classList.add('motion-ready'), 3000);
+      }
+    </script>
   </head>
   <body id="top" class="flex min-h-dvh flex-col bg-bg text-text">
     <a
@@ -45,5 +57,9 @@ const canonical = new URL(Astro.url.pathname, site.url);
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/smooth-scroll';
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

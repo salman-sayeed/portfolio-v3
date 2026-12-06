@@ -92,3 +92,60 @@ JetBrains Mono only for small metadata (dates, clock, tags). No mono section tit
 5. Experience, Skills, Education & Research, About, Contact
 6. Motion pass (GSAP, Lenis, View Transitions)
 7. Polish: responsive check, Lighthouse, reduced motion, SEO meta + OG image
+
+---
+
+# Revision 1 (Salman's review, 6 Dec). These override anything above that conflicts.
+
+## Content & layout fixes
+- Hero photo credit: smaller (11–12px mono) and dimmer (muted at ~60% opacity).
+- Project links (homepage cards and /work): "Read case study →" stays a text link; Live and GitHub become
+  round 40px icon buttons (border, muted icon) to its right, only those that exist. Hover: icon and border
+  take the brand/accent colour (GitHub = text colour, Live = accent red). `aria-label` on each.
+- "View all work →" is centred under the cards.
+- Every homepage section (Experience, Skills, Education & Research, About, Contact): heading on top,
+  content BELOW it, full width. No heading-left/content-right split anymore.
+- Experience entry: job title (large) → company name → period + position type on one line → address.
+  If the company has a website, a 36px round globe-icon link next to the company name. Data in experience.ts
+  (`website`, `address`, `type` fields).
+- Education: vertical timeline (line on the left, a dot per entry, newest at top). SSC grade is 4.17/5.
+- Publications: full venue name. Under each, round icon links: ResearchGate (if `researchgate`) and a
+  link icon for the publisher/DOI (if `link`). Brand colour on hover. No "target journal" text.
+- About: one card like Salman's v2 "whoami" card, restyled to v3 (no `//` or WHOAMI/UID terminal labels):
+  portrait with a red diagonal band behind it, then rows: Location (Dhaka, Bangladesh + coordinates),
+  Local time (live, with seconds), Focus. Beside or under it: the about text, then 3–4 stat boxes that
+  count up from 0 once when visible. Stats live in about.ts; numbers must be real (Salman supplies them).
+- Contact: a grid of info cards (Email with copy button, LinkedIn, GitHub, Resume), each with an icon,
+  label, value and an arrow; whole card is the link; subtle spotlight hover.
+- Footer: logo + "salman sayeed." wordmark (as navbar), Quick links (Work, Experience, Skills, Education,
+  About, Contact), round social icons (brand colour on hover), a Back-to-top button.
+  "© 2026 Salman Sayeed". No email, no location.
+
+## Icons
+- Use the `simple-icons` package (SVG path + official hex) via one `BrandIcon.astro` component.
+  If a brand is missing from simple-icons (e.g. LinkedIn, AWS), add its official SVG to src/assets/icons.
+- Hover colour rule: use the brand hex, BUT if the brand colour is too dark to read on #0E0E0C
+  (contrast < 3:1, e.g. Next.js, Express, GitHub, Vercel), use #EDEBE6 instead.
+- Skills: grid of icon tiles (icon ~32px, name below in small text). Idle = muted grey icon;
+  hover = brand colour + tile border lights up.
+
+## Text-roll: limit it
+Only on: navbar links, buttons (See my work, Resume, mobile Menu) and footer quick links.
+Everywhere else (cards, socials, case-study links, contact) use colour/underline hovers instead.
+
+## Signature motion ("long exposure Dhaka"): one idea per section, never two
+1. Hero: thin light trails (1–2px streaks, warm white + signal red, blurred) slide across the lower third of
+   the B&W Dhaka photo like long-exposure traffic. CSS transforms only, random speeds, paused when
+   off-screen, removed under reduced motion. Name letters rise in with a slight blur-to-sharp.
+2. Live clock (hero status card + About card): HH:MM:SS where each changed digit rolls up (same roll motion).
+3. Site-wide film grain: a tiny static noise texture at 3–4% opacity over everything (pointer-events none).
+4. Selected work: sticky stacking cards. Each card pins below the navbar; the next slides up over it while the
+   previous scales to ~0.94 and dims. Desktop only; on phones a normal list.
+5. Section headings: mask reveal (text slides up from behind its own line), once.
+6. Education timeline: the line draws itself as you scroll (scrubbed), each dot fills red when reached.
+7. Skills tiles: slight magnetic pull toward the cursor (max 6px) + brand colour.
+8. About stats: count up from 0 once (the only count-up on the site).
+9. Footer: curtain reveal. The footer sits fixed behind the page; as you reach the end the page lifts away
+   and a giant full-width "SALMAN SAYEED" wordmark slides up letter by letter.
+10. Project and contact cards: soft spotlight (radial highlight follows the cursor), very subtle.
+All: GPU-friendly (transform/opacity), no layout thrash, reduced-motion fallback, nothing blocks reading.

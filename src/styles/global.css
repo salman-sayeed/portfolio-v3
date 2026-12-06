@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /* Design tokens: theme "Dhaka signal". Change colours here, nowhere else. */
 @theme {
@@ -27,7 +28,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scroll-behavior: smooth; /* replaced by Lenis in the motion pass */
+    scroll-behavior: smooth; /* Lenis takes over when it runs (see .lenis below) */
     --nav-h: 4.5rem;
   }
   /* Anchor jumps land below the sticky navbar */
@@ -61,6 +62,46 @@
   /* On a red button the rolled-in copy keeps the button's text colour */
   .roll-same .roll > span + span { color: inherit; }
 }
+
+/* ---------- Motion (src/scripts/motion.ts) ----------
+   Hidden start states apply only under html.motion (JS on, reduced motion off) and
+   only until motion.ts sets its own inline styles and adds html.motion-ready. */
+html.lenis { scroll-behavior: auto; }
+
+.motion:not(.motion-ready) [data-hero-line] { transform: translateY(110%); }
+.motion:not(.motion-ready) [data-hero-fade],
+.motion:not(.motion-ready) [data-reveal],
+.motion:not(.motion-ready) .case-study .cs-section { opacity: 0; }
+.motion:not(.motion-ready) [data-wipe] { clip-path: inset(0 100% 0 0); }
+
+/* Card hover: small lift + image zoom (no movement under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .card-lift { transition: transform 300ms var(--ease-out-soft), border-color 200ms; }
+  .card-lift:hover, .card-lift:focus-within { transform: translateY(-4px); }
+  .card-lift .card-img { transition: transform 500ms var(--ease-out-soft); }
+  .card-lift:hover .card-img, .card-lift:focus-within .card-img { transform: scale(1.03); }
+
+  /* Cross-page view transitions: the project screenshot morphs into the case-study cover */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: var(--ease-in-out-soft); }
+}
+
+/* Signature moment: hovering "Available" lights up the traffic light in the photo */
+.light-glow {
+  position: absolute;
+  left: var(--light-x);
+  top: var(--light-y);
+  width: 5.5rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 75%, transparent) 0%, color-mix(in srgb, var(--color-accent) 25%, transparent) 35%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-out-soft);
+}
+.hero:has([data-status]:hover) .light-glow { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

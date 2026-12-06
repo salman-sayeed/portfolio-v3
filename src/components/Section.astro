@@ -18,7 +18,7 @@ const headingId = `${id}-title`;
       layout === 'split' && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-10',
     ]}
   >
-    <h2 id={headingId} class="text-[32px] leading-tight font-semibold tracking-[-0.03em] md:text-[40px]">{title}</h2>
+    <h2 data-reveal id={headingId} class="text-[32px] leading-tight font-semibold tracking-[-0.03em] md:text-[40px]">{title}</h2>
     <div class="min-w-0">
       <slot />
     </div>
