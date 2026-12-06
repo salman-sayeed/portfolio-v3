@@ -5,6 +5,7 @@ type: own-product
 status: completed
 role: "TODO: your role"
 year: "2026"
+categories: [web]
 stack: [Astro, TypeScript, Cloudflare Workers, D1, R2, Tailwind CSS, zod]
 highlights:
   - Catalog, filters and search work without JavaScript

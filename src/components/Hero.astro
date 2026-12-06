@@ -1,0 +1,106 @@
+---
+import { Picture } from 'astro:assets';
+import TextRoll from './TextRoll.astro';
+import heroPhoto from '../assets/hero/hero-dhaka.png';
+import { site } from '../data/site';
+
+const [firstName, ...rest] = site.name.split(' ');
+const lastName = rest.join(' ');
+---
+
+<section aria-labelledby="hero-name" class="mx-auto max-w-6xl px-5 pt-14 pb-20 md:px-8 md:pt-20 lg:pt-24 lg:pb-28">
+  <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:gap-16">
+    <!-- Text -->
+    <div class="flex min-w-0 flex-1 flex-col gap-6">
+      <p class="font-mono text-sm tracking-[0.12em] text-muted uppercase">{site.heroGreeting}</p>
+      <h1
+        id="hero-name"
+        class="text-[clamp(3.5rem,11vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
+      >
+        <span class="block">{firstName}</span>
+        <span class="block">{lastName}</span>
+      </h1>
+      <p class="text-2xl font-medium text-accent-2">{site.role}</p>
+      <p class="max-w-[520px] text-[19px] leading-relaxed text-muted">{site.tagline}</p>
+      <div class="mt-2 flex flex-wrap gap-3">
+        <a
+          href="#work"
+          class="roll-trigger roll-same inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[15px] leading-6 font-bold border-accent bg-accent text-bg"
+        >
+          <TextRoll text="See my work" />
+        </a>
+        <a
+          href={site.resume}
+          target="_blank"
+          rel="noopener"
+          class="roll-trigger inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[15px] leading-6 font-bold border-border transition-colors duration-200 hover:border-accent focus-visible:border-accent"
+        >
+          <TextRoll text="Resume" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Photo + status -->
+    <div class="flex w-full max-w-[480px] flex-col gap-3 lg:max-w-[400px] lg:flex-[0_1_400px]">
+      <figure class="flex flex-col gap-3">
+        <div class="hero-photo aspect-4/5 overflow-hidden rounded-xl border border-border bg-surface">
+          <Picture
+            src={heroPhoto}
+            alt={site.heroPhotoAlt}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[400, 600, heroPhoto.width]}
+            sizes="(min-width: 1024px) 400px, min(480px, calc(100vw - 2.5rem))"
+            loading="eager"
+            fetchpriority="high"
+            class="size-full object-cover object-[50%_35%]"
+          />
+        </div>
+        <figcaption class="text-right font-mono text-xs text-muted">Photo: {site.heroPhotoCredit}</figcaption>
+      </figure>
+
+      <dl class="flex flex-col gap-2.5 rounded-[10px] border border-border bg-surface px-[18px] py-4 font-mono">
+        {
+          site.available && (
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-xs text-muted">Status</dt>
+              <dd class="flex items-center gap-2 text-[13px]">
+                <span class="size-2 rounded-full bg-available" aria-hidden="true" />
+                {site.statusText}
+              </dd>
+            </div>
+          )
+        }
+        <div class="flex items-center justify-between gap-3">
+          <dt class="text-xs text-muted">Dhaka</dt>
+          <dd class="text-[13px]">
+            <time data-clock data-tz={site.timezone}>GMT+6</time>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Live Dhaka time. Without JS the card shows "GMT+6", which is always correct.
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+  if (clock) {
+    const timeZone = clock.dataset.tz!;
+    const part = (d: Date, opts: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat('en-GB', { timeZone, ...opts }).format(d);
+    const tick = () => {
+      const now = new Date();
+      const day = part(now, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+      const time = part(now, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase();
+      clock.textContent = `${day} · ${time}`;
+      clock.dateTime = now.toISOString();
+    };
+    tick();
+    // Re-sync on each new minute
+    setTimeout(() => {
+      tick();
+      setInterval(tick, 60_000);
+    }, 60_000 - (Date.now() % 60_000));
+  }
+</script>

@@ -8,7 +8,8 @@
   --color-text: #EDEBE6;
   --color-muted: #8A8780;
   --color-accent: #E5484D;   /* signal red: CTA, link hover, focus, "In progress" */
-  --color-accent-2: #D4B483; /* sand: tags, labels, "Completed", available dot */
+  --color-accent-2: #D4B483; /* sand: tags, labels, "Completed" */
+  --color-available: #4CC38A; /* green: the "Available" status dot only */
 
   /* --font-satoshi / --font-jetbrains come from the Fonts API (astro.config.mjs) */
   --font-sans: var(--font-satoshi); /* fallbacks are set in astro.config.mjs */
@@ -57,6 +58,8 @@
   .roll-trigger:focus-visible .roll > span {
     transform: translateY(-100%);
   }
+  /* On a red button the rolled-in copy keeps the button's text colour */
+  .roll-same .roll > span + span { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -67,4 +70,6 @@
   .roll-trigger:focus-visible .roll > span { transform: none; }
   .roll-trigger:hover .roll > span:first-child,
   .roll-trigger:focus-visible .roll > span:first-child { color: var(--color-accent); }
+  .roll-same:hover .roll > span:first-child,
+  .roll-same:focus-visible .roll > span:first-child { color: inherit; }
 }

@@ -5,6 +5,7 @@ type: client
 status: completed
 role: Full-Stack Developer Intern
 year: "2026"
+categories: [web]
 stack: [Astro, TypeScript, Tailwind CSS v4, GSAP, Embla Carousel, MDX]
 highlights:
   - "TODO: Lighthouse mobile score, old → new"
