@@ -12,6 +12,7 @@ const links = [
 <section id="contact" aria-labelledby="contact-title" class="mx-auto max-w-6xl px-5 pb-24 md:px-8">
   <div class="flex flex-col gap-6 border-t border-border pt-14">
     <h2
+      data-reveal
       id="contact-title"
       class="text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em]"
     >
@@ -20,13 +21,14 @@ const links = [
     </h2>
 
     <a
+      data-reveal
       href={`mailto:${site.email}`}
       class="roll-trigger roll-same self-start border-b border-accent pb-1 text-xl font-medium break-all text-accent md:text-2xl"
     >
       <TextRoll text={site.email} />
     </a>
 
-    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted">
+    <ul data-reveal class="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted">
       {
         links.map((l) => (
           <li>

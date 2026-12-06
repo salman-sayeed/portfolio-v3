@@ -91,7 +91,7 @@ const links = [
     </div>
 
     <!-- Cover: the largest image on the page, so it loads first -->
-    <div class="overflow-hidden rounded-[14px] border border-border bg-surface">
+    <div class="overflow-hidden rounded-[14px] border border-border bg-surface" style={`view-transition-name: cover-${project.id}`}>
       {
         cover ? (
           <Image

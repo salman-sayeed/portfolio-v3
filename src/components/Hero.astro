@@ -8,21 +8,22 @@ const [firstName, ...rest] = site.name.split(' ');
 const lastName = rest.join(' ');
 ---
 
-<section aria-labelledby="hero-name" class="mx-auto max-w-6xl px-5 pt-14 pb-20 md:px-8 md:pt-20 lg:pt-24 lg:pb-28">
+<section aria-labelledby="hero-name" class="hero mx-auto max-w-6xl px-5 pt-14 pb-20 md:px-8 md:pt-20 lg:pt-24 lg:pb-28">
   <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:gap-16">
     <!-- Text -->
     <div class="flex min-w-0 flex-1 flex-col gap-6">
-      <p class="font-mono text-sm tracking-[0.12em] text-muted uppercase">{site.heroGreeting}</p>
+      <p data-hero-fade class="font-mono text-sm tracking-[0.12em] text-muted uppercase">{site.heroGreeting}</p>
       <h1
         id="hero-name"
         class="text-[clamp(3.5rem,11vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
       >
-        <span class="block">{firstName}</span>
-        <span class="block">{lastName}</span>
+        <!-- Each line slides up from behind its own mask; the padding keeps descenders (y) unclipped -->
+        <span class="-mb-[0.12em] block overflow-hidden pb-[0.12em]"><span data-hero-line class="block">{firstName}</span></span>
+        <span class="-mb-[0.12em] block overflow-hidden pb-[0.12em]"><span data-hero-line class="block">{lastName}</span></span>
       </h1>
-      <p class="text-2xl font-medium text-accent-2">{site.role}</p>
-      <p class="max-w-[520px] text-[19px] leading-relaxed text-muted">{site.tagline}</p>
-      <div class="mt-2 flex flex-wrap gap-3">
+      <p data-hero-fade class="text-2xl font-medium text-accent-2">{site.role}</p>
+      <p data-hero-fade class="max-w-[520px] text-[19px] leading-relaxed text-muted">{site.tagline}</p>
+      <div data-hero-fade class="mt-2 flex flex-wrap gap-3">
         <a
           href="#work"
           class="roll-trigger roll-same inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[15px] leading-6 font-bold border-accent bg-accent text-bg"
@@ -43,7 +44,11 @@ const lastName = rest.join(' ');
     <!-- Photo + status -->
     <div class="flex w-full max-w-[480px] flex-col gap-3 lg:max-w-[400px] lg:flex-[0_1_400px]">
       <figure class="flex flex-col gap-3">
-        <div class="hero-photo aspect-4/5 overflow-hidden rounded-xl border border-border bg-surface">
+        <div
+          data-hero-photo
+          class="hero-photo relative aspect-4/5 overflow-hidden rounded-xl border border-border bg-surface"
+          style="--light-x: 49.5%; --light-y: 19.6%"
+        >
           <Picture
             src={heroPhoto}
             alt={site.heroPhotoAlt}
@@ -55,14 +60,16 @@ const lastName = rest.join(' ');
             fetchpriority="high"
             class="size-full object-cover object-[50%_35%]"
           />
+          <!-- Glow over the red traffic light; shows while "Available" is hovered (global.css) -->
+          <span class="light-glow" aria-hidden="true"></span>
         </div>
         <figcaption class="text-right font-mono text-xs text-muted">Photo: {site.heroPhotoCredit}</figcaption>
       </figure>
 
-      <dl class="flex flex-col gap-2.5 rounded-[10px] border border-border bg-surface px-[18px] py-4 font-mono">
+      <dl data-hero-fade class="flex flex-col gap-2.5 rounded-[10px] border border-border bg-surface px-[18px] py-4 font-mono">
         {
           site.available && (
-            <div class="flex items-center justify-between gap-3">
+            <div data-status class="flex cursor-default items-center justify-between gap-3">
               <dt class="text-xs text-muted">Status</dt>
               <dd class="flex items-center gap-2 text-[13px]">
                 <span class="size-2 rounded-full bg-available" aria-hidden="true" />
