@@ -1,0 +1,35 @@
+---
+// Round icon-only link (border + muted icon). On hover/focus the icon and border take
+// the hover colour: "accent" (signal red) or "text" (for brands too dark for the bg, e.g. GitHub).
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href: string;
+  label: string; // accessible name, e.g. "GitHub: Applicliq"
+  icon: IconName;
+  size?: 36 | 40;
+  hover?: 'accent' | 'text';
+  external?: boolean;
+  class?: string;
+}
+
+const { href, label, icon, size = 40, hover = 'accent', external = true, class: className } = Astro.props;
+---
+
+<a
+  {href}
+  aria-label={external ? `${label} (opens in a new tab)` : label}
+  title={label}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={[
+    'icon-link inline-flex shrink-0 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200',
+    size === 40 ? 'size-10' : 'size-9',
+    hover === 'accent'
+      ? 'hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent'
+      : 'hover:border-text hover:text-text focus-visible:border-text focus-visible:text-text',
+    className,
+  ]}
+>
+  <Icon name={icon} size={size === 40 ? 18 : 16} />
+</a>

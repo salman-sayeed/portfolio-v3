@@ -2,6 +2,7 @@
 // Compact project card for the /work grid. The title link is stretched over the
 // whole card, so the card is clickable but is a single tab stop.
 import { Image } from 'astro:assets';
+import IconLink from './IconLink.astro';
 import { typeLabel, statusLabel, type Project } from '../lib/work';
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, type, status, stack, cover, categories } = project.data;
+const { title, summary, type, status, stack, cover, categories, live, repo } = project.data;
 const shown = stack.slice(0, 4);
 const more = stack.length - shown.length;
 ---
@@ -59,7 +60,7 @@ const more = stack.length - shown.length;
 
     <p class="leading-relaxed text-muted">{summary}</p>
 
-    <ul class="mt-auto flex flex-wrap gap-2 pt-1" aria-label="Stack">
+    <ul class="flex flex-wrap gap-2 pt-1" aria-label="Stack">
       {shown.map((t) => <li class="rounded-md border border-border px-2 py-1 font-mono text-xs text-accent-2">{t}</li>)}
       {
         more > 0 && (
@@ -70,5 +71,19 @@ const more = stack.length - shown.length;
         )
       }
     </ul>
+
+    <!-- The title link already covers the card, so this label is visual only (one tab stop);
+         the icon links sit above the stretched link (z-10) so they stay clickable. -->
+    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+      <span aria-hidden="true" class="link text-[15px] font-semibold text-accent group-hover:decoration-current">Read case study →</span>
+      {
+        (live || repo) && (
+          <div class="relative z-10 flex items-center gap-2">
+            {live && <IconLink href={live} label={`Live site: ${title}`} icon="globe" />}
+            {repo && <IconLink href={repo} label={`GitHub: ${title}`} icon="github" hover="text" />}
+          </div>
+        )
+      }
+    </div>
   </article>
 </li>

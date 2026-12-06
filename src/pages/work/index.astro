@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectTile from '../../components/ProjectTile.astro';
-import TextRoll from '../../components/TextRoll.astro';
 import { getAllWork, categoryLabel, type Category } from '../../lib/work';
 import { site } from '../../data/site';
 
@@ -29,13 +28,11 @@ const tabs = (Object.keys(categoryLabel) as Category[])
       aria-label="Filter projects by category"
       class="mt-10 flex flex-wrap gap-2 border-b border-border pb-4"
     >
-      <button type="button" data-tab="all" aria-pressed="true" class="filter-tab roll-trigger">
-        <TextRoll text="All" />
-      </button>
+      <button type="button" data-tab="all" aria-pressed="true" class="filter-tab">All</button>
       {
         tabs.map((t) => (
-          <button type="button" data-tab={t.key} aria-pressed="false" class="filter-tab roll-trigger">
-            <TextRoll text={t.label} />
+          <button type="button" data-tab={t.key} aria-pressed="false" class="filter-tab">
+            {t.label}
           </button>
         ))
       }
@@ -72,6 +69,7 @@ const tabs = (Object.keys(categoryLabel) as Category[])
     transform-origin: left;
     transition: transform 300ms var(--ease-in-out-soft);
   }
+  .filter-tab:hover,
   .filter-tab[aria-pressed='true'] { color: var(--color-text); }
   .filter-tab[aria-pressed='true']::after { transform: scaleX(1); }
 </style>

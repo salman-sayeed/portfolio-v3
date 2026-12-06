@@ -1,21 +1,92 @@
 ---
 import { Image } from 'astro:assets';
 import Section from './Section.astro';
-import portrait from '../assets/about/salman.png';
+// Cutout of salman.png without the old blue band; the red band is drawn in CSS below
+import portrait from '../assets/about/salman-cutout.png';
 import { about } from '../data/about';
+import { site } from '../data/site';
 ---
 
 <Section id="about" title="About">
-  <div data-reveal class="flex flex-col gap-8 sm:flex-row sm:items-start">
-    <Image
-      src={portrait}
-      alt={about.portraitAlt}
-      widths={[200, 400]}
-      sizes="200px"
-      class="aspect-4/5 w-40 shrink-0 rounded-[10px] border border-border object-cover sm:w-[200px]"
-    />
-    <div class="flex flex-col gap-4 text-lg leading-[1.65] text-muted">
-      {about.paragraphs.map((p, i) => <p class:list={[i === 0 && 'text-text']}>{p}</p>)}
+  <div class="grid gap-10 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-14">
+    <!-- Profile card -->
+    <div data-reveal class="w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-surface">
+      <div class="relative aspect-[456/547] overflow-hidden border-b border-border bg-bg">
+        <span
+          aria-hidden="true"
+          class="absolute top-1/2 left-1/2 h-[42%] w-[170%] -translate-x-1/2 -translate-y-1/2 -rotate-[42deg] bg-accent"
+        ></span>
+        <Image
+          src={portrait}
+          alt={about.portraitAlt}
+          widths={[360, portrait.width]}
+          sizes="(min-width: 1024px) 360px, (min-width: 768px) 300px, min(420px, calc(100vw - 2.5rem))"
+          class="relative size-full object-cover object-bottom"
+        />
+      </div>
+      <dl class="flex flex-col divide-y divide-border px-5">
+        <div class="flex flex-col gap-1 py-4">
+          <dt class="font-mono text-xs text-muted">Location</dt>
+          <dd>{site.location}</dd>
+          <dd class="font-mono text-xs text-muted">{about.coordinates}</dd>
+        </div>
+        <div class="flex flex-col gap-1 py-4">
+          <dt class="font-mono text-xs text-muted">Local time</dt>
+          <dd class="font-mono text-[15px] tabular-nums">
+            <time data-about-clock data-tz={site.timezone}>GMT+6</time>
+          </dd>
+        </div>
+        <div class="flex flex-col gap-1 py-4">
+          <dt class="font-mono text-xs text-muted">Focus</dt>
+          <dd>{about.focus}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Text + stats -->
+    <div class="flex min-w-0 flex-col gap-10">
+      <div data-reveal class="flex max-w-[680px] flex-col gap-4 text-lg leading-[1.65] text-muted">
+        {about.paragraphs.map((p, i) => <p class:list={[i === 0 && 'text-text']}>{p}</p>)}
+      </div>
+      {
+        about.stats.length > 0 && (
+          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4">
+            {about.stats.map((s) => (
+              <li data-reveal class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-5">
+                <span data-stat class="text-[32px] leading-none font-semibold tracking-[-0.03em] tabular-nums">
+                  {s.value}{s.suffix}
+                </span>
+                <span class="text-sm leading-snug text-muted">{s.label}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </div>
 </Section>
+
+<script>
+  // Live Dhaka time with seconds. Without JS the card shows "GMT+6", which is always correct.
+  const clock = document.querySelector<HTMLTimeElement>('[data-about-clock]');
+  if (clock) {
+    const format = new Intl.DateTimeFormat('en-GB', {
+      timeZone: clock.dataset.tz!,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+    const tick = () => {
+      const now = new Date();
+      clock.textContent = `${format.format(now)} GMT+6`;
+      clock.dateTime = now.toISOString();
+    };
+    tick();
+    // Start on the next whole second so the seconds change in step with the system clock
+    setTimeout(() => {
+      tick();
+      setInterval(tick, 1000);
+    }, 1000 - (Date.now() % 1000));
+  }
+</script>

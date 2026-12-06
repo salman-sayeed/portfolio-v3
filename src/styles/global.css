@@ -61,6 +61,17 @@
   }
   /* On a red button the rolled-in copy keeps the button's text colour */
   .roll-same .roll > span + span { color: inherit; }
+
+  /* Plain text links (everywhere the text roll isn't used): an underline fades in on hover.
+     Pair with a hover colour utility, e.g. hover:text-accent. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition: color 200ms, text-decoration-color 200ms;
+  }
+  .link:hover, .link:focus-visible { text-decoration-color: currentColor; }
 }
 
 /* ---------- Motion (src/scripts/motion.ts) ----------

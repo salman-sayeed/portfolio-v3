@@ -1,31 +1,71 @@
 ---
 import TextRoll from './TextRoll.astro';
+import IconLink from './IconLink.astro';
+import Icon, { type IconName } from './Icon.astro';
+import { nav } from '../data/nav';
 import { site } from '../data/site';
 
-const year = new Date().getFullYear();
+const socialIcon: Record<string, IconName> = {
+  GitHub: 'github',
+  LinkedIn: 'linkedin',
+  Instagram: 'instagram',
+  WhatsApp: 'whatsapp',
+  Facebook: 'facebook',
+};
 ---
 
 <footer class="border-t border-border">
-  <div
-    class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-8"
-  >
-    <div class="space-y-2">
-      <a href={`mailto:${site.email}`} class="roll-trigger rounded-sm text-lg font-medium tracking-tight">
-        <TextRoll text={site.email} />
+  <div class="mx-auto flex max-w-6xl flex-col gap-12 px-5 pt-14 pb-10 md:px-8">
+    <div class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <!-- Brand -->
+      <a href="/#top" class="flex items-center gap-3 self-start rounded-sm">
+        <img src="/logo.png" alt="" width="40" height="40" class="size-10" />
+        <span class="text-xl font-bold tracking-tight">
+          <span class="sr-only">{site.name}, home</span>
+          <span aria-hidden="true">{site.name.toLowerCase()}<span class="text-accent">.</span></span>
+        </span>
       </a>
-      <p class="font-mono text-xs text-muted">© {year} {site.name} · {site.location}</p>
+
+      <!-- Quick links -->
+      <nav aria-labelledby="footer-links-title" class="flex flex-col gap-4">
+        <h2 id="footer-links-title" class="font-mono text-xs text-muted">Quick links</h2>
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] font-bold">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={`/#${item.id}`} class="roll-trigger rounded-sm">
+                  <TextRoll text={item.label} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <!-- Socials -->
+      <div class="flex flex-col gap-4">
+        <h2 class="font-mono text-xs text-muted">Socials</h2>
+        <ul class="flex flex-wrap gap-2">
+          {
+            site.socials.map((s) => (
+              <li>
+                <IconLink href={s.href} label={s.label} icon={socialIcon[s.label] ?? 'external'} hover="text" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
 
-    <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-      {
-        site.socials.map((s) => (
-          <li>
-            <a href={s.href} target="_blank" rel="noopener me" class="roll-trigger rounded-sm text-muted">
-              <TextRoll text={s.label} />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+      <p class="font-mono text-xs text-muted">© 2026 {site.name}</p>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:border-text hover:text-text focus-visible:border-text focus-visible:text-text"
+      >
+        <Icon name="arrow-up" size={16} />
+        Back to top
+      </a>
+    </div>
   </div>
 </footer>
