@@ -79,7 +79,7 @@
    only until motion.ts sets its own inline styles and adds html.motion-ready. */
 html.lenis { scroll-behavior: auto; }
 
-.motion:not(.motion-ready) [data-hero-line] { transform: translateY(110%); }
+.motion:not(.motion-ready) [data-hero-char] { transform: translateY(110%); }
 .motion:not(.motion-ready) [data-hero-fade] { opacity: 0; }
 
 /* Card hover: small lift + image zoom (no movement under reduced motion) */
@@ -110,6 +110,40 @@ html.lenis { scroll-behavior: auto; }
   transition: opacity 400ms var(--ease-out-soft);
 }
 .hero:has([data-status]:hover) .light-glow { opacity: 1; }
+
+/* Hero light trails: thin blurred streaks crossing the lower third like long-exposure traffic.
+   Transform/opacity only; the base 0.01ms reduced-motion rule is not enough, so they are removed. */
+.trails {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 33.333%;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: inline-size;
+  mix-blend-mode: screen;
+}
+.trails > span {
+  position: absolute;
+  left: 0;
+  border-radius: 9999px;
+  background: var(--color-text);
+  filter: blur(1px);
+  will-change: transform;
+  animation: trail linear infinite;
+}
+.trails > .trail-red {
+  background: var(--color-accent);
+  animation-direction: reverse;
+}
+.trails-paused > span { animation-play-state: paused; }
+@keyframes trail {
+  0% { transform: translateX(-100%); opacity: 0; }
+  12%, 88% { opacity: var(--o, 1); }
+  100% { transform: translateX(100cqw); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trails { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

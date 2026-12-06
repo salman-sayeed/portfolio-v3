@@ -6,6 +6,23 @@ import { site } from '../data/site';
 
 const [firstName, ...rest] = site.name.split(' ');
 const lastName = rest.join(' ');
+
+// Light trails over the photo: fixed per build (seeded), so the markup is stable and
+// needs no JavaScript. Warm white trails drive right, red ones left (head/tail lights).
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const trails = Array.from({ length: 8 }, (_, i) => {
+  const red = i % 3 === 1;
+  return {
+    red,
+    top: (8 + rand() * 80).toFixed(1), // % within the lower third
+    width: (22 + rand() * 26).toFixed(0), // % of the photo width
+    height: rand() > 0.6 ? 2 : 1,
+    duration: (2.6 + rand() * 3.4).toFixed(2), // s; random speeds
+    delay: (-rand() * 6).toFixed(2), // negative: already mid-way on load
+    opacity: (0.45 + rand() * 0.45).toFixed(2),
+  };
+});
 ---
 
 <section aria-labelledby="hero-name" class="hero mx-auto max-w-6xl px-5 pt-14 pb-20 md:px-8 md:pt-20 lg:pt-24 lg:pb-28">
@@ -17,9 +34,16 @@ const lastName = rest.join(' ');
         id="hero-name"
         class="text-[clamp(3.5rem,11vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
       >
-        <!-- Each line slides up from behind its own mask; the padding keeps descenders (y) unclipped -->
-        <span class="-mb-[0.12em] block overflow-hidden pb-[0.12em]"><span data-hero-line class="block">{firstName}</span></span>
-        <span class="-mb-[0.12em] block overflow-hidden pb-[0.12em]"><span data-hero-line class="block">{lastName}</span></span>
+        <!-- Screen readers get the name once; the letters are visual only. Each letter rises from
+             behind its line's mask, blurred to sharp. The padding keeps descenders and blur unclipped. -->
+        <span class="sr-only">{site.name}</span>
+        {
+          [firstName, lastName].map((word) => (
+            <span aria-hidden="true" class="-mx-[0.08em] -mb-[0.12em] block overflow-hidden px-[0.08em] pb-[0.12em]">
+              {[...word].map((ch) => <span data-hero-char class="inline-block">{ch}</span>)}
+            </span>
+          ))
+        }
       </h1>
       <p data-hero-fade class="text-2xl font-medium text-accent-2">{site.role}</p>
       <p data-hero-fade class="max-w-[520px] text-[19px] leading-relaxed text-muted">{site.tagline}</p>
@@ -60,6 +84,17 @@ const lastName = rest.join(' ');
             fetchpriority="high"
             class="size-full object-cover object-[50%_35%]"
           />
+          <!-- Long-exposure light trails across the lower third (global.css: .trails) -->
+          <div class="trails" aria-hidden="true">
+            {
+              trails.map((t) => (
+                <span
+                  class:list={[t.red && 'trail-red']}
+                  style={`top:${t.top}%;width:${t.width}%;height:${t.height}px;--o:${t.opacity};animation-duration:${t.duration}s;animation-delay:${t.delay}s`}
+                />
+              ))
+            }
+          </div>
           <!-- Glow over the red traffic light; shows while "Available" is hovered (global.css) -->
           <span class="light-glow" aria-hidden="true"></span>
         </div>
@@ -109,5 +144,13 @@ const lastName = rest.join(' ');
       tick();
       setInterval(tick, 60_000);
     }, 60_000 - (Date.now() % 60_000));
+  }
+
+  // Light trails only run while the photo is on screen
+  const trailBox = document.querySelector<HTMLElement>('.trails');
+  if (trailBox) {
+    new IntersectionObserver(([entry]) => {
+      trailBox.classList.toggle('trails-paused', !entry.isIntersecting);
+    }).observe(trailBox);
   }
 </script>
