@@ -1,0 +1,57 @@
+---
+// A project's picture, used by the homepage card, the /work tile and the case-study cover:
+// the screenshot (cover) if there is one, otherwise a typographic cover (the project name,
+// huge and cropped). Type is sized in cqi (% of this box's width), so it fills any size.
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/work';
+
+interface Props {
+  project: Project;
+  variant?: 'card' | 'page';
+  /** `sizes` for the screenshot (this box's displayed width) */
+  sizes: string;
+  alt?: string;
+  eager?: boolean;
+}
+
+const { project, variant = 'card', sizes, alt = '', eager = false } = Astro.props;
+const { title, cover } = project.data;
+const page = variant === 'page';
+const loading = eager ? 'eager' : 'lazy';
+const priority = eager ? 'high' : 'auto';
+---
+
+<div
+  class:list={[
+    'project-media relative overflow-hidden border border-border bg-surface',
+    page ? 'aspect-2/1 rounded-[14px]' : 'aspect-16/10 rounded-[10px]',
+  ]}
+  style={`view-transition-name: cover-${project.id}`}
+>
+  {
+    !cover ? (
+      // Typographic cover: decorative, the card/page heading already names the project
+      <span
+        aria-hidden="true"
+        class="card-img absolute -bottom-[0.16em] -left-[0.04em] w-[130cqi] origin-bottom-left text-[24cqi] leading-[0.8] font-bold tracking-[-0.05em] text-text select-none"
+      >
+        {title}
+      </span>
+    ) : (
+      <Image
+        src={cover}
+        alt={alt}
+        widths={[480, 720, 960, 1280, 1600, 1920]}
+        sizes={sizes}
+        loading={loading}
+        fetchpriority={priority}
+        class="card-img size-full object-cover object-top"
+      />
+    )
+  }
+</div>
+
+<style>
+  /* cqi units inside resolve against this box's width */
+  .project-media { container-type: inline-size; }
+</style>

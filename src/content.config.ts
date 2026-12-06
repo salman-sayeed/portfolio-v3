@@ -16,7 +16,7 @@ const work = defineCollection({
       categories: z.array(z.enum(['web', 'devops', 'ai-automation', 'networking'])).min(1),
       stack: z.array(z.string()),
       highlights: z.array(z.string()).length(3), // exactly 3 proof points
-      cover: image().optional(),
+      cover: image().optional(), // screenshot; without it the card shows a typographic cover
       live: z.url().optional(),
       repo: z.url().optional(),
       featured: z.boolean().default(false),

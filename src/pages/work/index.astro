@@ -14,9 +14,9 @@ const tabs = (Object.keys(categoryLabel) as Category[])
 ---
 
 <BaseLayout title={`Work · ${site.name.toUpperCase()}`} description={`Projects by ${site.name}.`}>
-  <section aria-labelledby="work-title" class="mx-auto max-w-6xl px-5 pt-14 pb-24 md:px-8 md:pt-20">
+  <section aria-labelledby="work-title" class="shell pt-14 pb-24 md:pt-20">
     <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-      <h1 id="work-title" class="text-[40px] leading-none font-semibold tracking-[-0.035em] md:text-[56px]">Work</h1>
+      <h1 id="work-title" class="text-[clamp(2.75rem,6vw,6.5rem)] leading-none font-semibold tracking-[-0.035em]">Work</h1>
       <p class="font-mono text-sm text-muted">{count(projects.length)}</p>
     </div>
 
@@ -50,7 +50,7 @@ const tabs = (Object.keys(categoryLabel) as Category[])
     position: relative;
     border-radius: 0.5rem; /* rounded-lg */
     padding: 0.5rem 0.875rem;
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 700;
     color: var(--color-muted);
     cursor: pointer;

@@ -20,7 +20,7 @@ const statusClass = {
          and the dots fill red (motion.ts). -->
     <ol
       data-timeline
-      class="relative flex flex-col gap-10 pl-10 [--line-x:9px] before:absolute before:top-2 before:bottom-2 before:left-(--line-x) before:w-0.5 before:bg-border md:gap-2 md:pl-0 md:[--line-x:calc(50%-1px)]"
+      class="relative flex flex-col gap-14 pl-10 [--line-x:9px] before:absolute before:top-2 before:bottom-2 before:left-(--line-x) before:w-0.5 before:bg-border md:gap-8 md:pl-0 md:[--line-x:calc(50%-1px)]"
     >
       {
         education.map((e, i) => {
@@ -40,10 +40,10 @@ const statusClass = {
                   left ? 'md:-right-2.5 md:left-auto' : 'md:-left-2.5',
                 ]}
               />
-              <p class="font-mono text-[13px] leading-5 text-muted">{e.years}</p>
-              <h3 class="text-xl leading-snug font-semibold">{e.degree}</h3>
+              <p class="font-mono text-[0.8125rem] leading-5 text-muted">{e.years}</p>
+              <h3 class="text-[clamp(1.5rem,2.5vw,2.25rem)] leading-tight font-semibold tracking-[-0.02em]">{e.degree}</h3>
               <p class="text-muted">{e.school}</p>
-              {e.grade && <p class="font-mono text-[13px] text-accent-2">{e.grade}</p>}
+              {e.grade && <p class="font-mono text-[0.8125rem] text-accent-2">{e.grade}</p>}
             </li>
           );
         })
@@ -52,17 +52,18 @@ const statusClass = {
 
     {
       publications.length > 0 && (
-        <div class="flex flex-col gap-4">
-          <h3 class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">Publications</h3>
-          <ul class="flex flex-col gap-4">
+        <div class="flex flex-col gap-6">
+          <h3 class="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-muted uppercase">Publications</h3>
+          <!-- Open entries (no boxes), a hairline between them -->
+          <ul class="flex flex-col">
             {publications.map((p) => (
-              <li class="flex flex-col gap-2.5 rounded-xl border border-border bg-surface px-6 py-[22px]">
+              <li class="flex flex-col gap-3 border-t border-border py-8 last:border-b">
                 <div class="flex flex-wrap gap-2 font-mono text-xs">
                   <span class="rounded-full border border-border px-2.5 py-1 text-muted">{p.kind}</span>
                   <span class:list={['rounded-full border px-2.5 py-1', statusClass[p.status]]}>{statusLabel[p.status]}</span>
                 </div>
-                <h4 class="text-[19px] leading-snug font-semibold">{p.title}</h4>
-                <p class="text-[15px] text-muted">{p.venue}</p>
+                <h4 class="max-w-[40ch] text-[clamp(1.375rem,2.2vw,2rem)] leading-tight font-semibold tracking-[-0.02em]">{p.title}</h4>
+                <p class="text-[0.9375rem] text-muted">{p.venue}</p>
                 {(p.researchgate || p.link) && (
                   <div class="mt-1 flex items-center gap-2">
                     {p.researchgate && <IconLink href={p.researchgate} label={`ResearchGate: ${p.title}`} brand="researchgate" />}
