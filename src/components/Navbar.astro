@@ -1,0 +1,135 @@
+---
+import TextRoll from './TextRoll.astro';
+import { nav } from '../data/nav';
+import { site } from '../data/site';
+---
+
+<header class="sticky top-0 z-50 h-(--nav-h) border-b border-border bg-bg/85 backdrop-blur-md">
+  <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
+    <a href="/#top" class="roll-trigger flex shrink-0 items-center gap-3 rounded-sm">
+      <img src="/logo.png" alt="" width="32" height="32" class="size-8" />
+      <span class="font-medium tracking-tight">
+        <span class="sr-only">{site.name}, home</span>
+        <span aria-hidden="true"><TextRoll text={site.name} /></span>
+      </span>
+    </a>
+
+    <!-- Desktop -->
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-7 text-sm">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={`/#${item.id}`}
+                data-nav={item.id}
+                class="roll-trigger rounded-sm text-muted transition-colors duration-200 aria-[current]:text-text"
+              >
+                <TextRoll text={item.label} />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={site.resume}
+            target="_blank"
+            rel="noopener"
+            class="roll-trigger ml-1 inline-flex rounded-full border border-border px-4 py-1.5 font-medium transition-colors duration-200 hover:border-accent focus-visible:border-accent"
+          >
+            <TextRoll text="Resume" />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Phones and tablets: <details> opens without JavaScript; the script below adds Escape/outside-click closing -->
+    <details class="nav-menu group lg:hidden">
+      <summary
+        class="roll-trigger flex cursor-pointer list-none items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm font-medium [&::-webkit-details-marker]:hidden"
+      >
+        <span class="group-open:hidden"><TextRoll text="Menu" /></span>
+        <span class="hidden group-open:inline"><TextRoll text="Close" /></span>
+      </summary>
+      <nav
+        aria-label="Main"
+        class="absolute inset-x-0 top-full border-b border-border bg-bg px-5 pt-4 pb-8 md:px-8"
+      >
+        <ul class="mx-auto flex max-w-6xl flex-col">
+          {
+            nav.map((item) => (
+              <li class="border-b border-border">
+                <a
+                  href={`/#${item.id}`}
+                  data-nav={item.id}
+                  class="roll-trigger block py-4 text-2xl font-medium tracking-tight text-muted aria-[current]:text-text"
+                >
+                  <TextRoll text={item.label} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={site.resume}
+          target="_blank"
+          rel="noopener"
+          class="roll-trigger mt-6 inline-flex rounded-full border border-border px-5 py-2 font-medium"
+        >
+          <TextRoll text="Resume" />
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Mobile menu: close on link tap, Escape, or tap outside.
+  const menu = document.querySelector<HTMLDetailsElement>('.nav-menu');
+  if (menu) {
+    const close = () => (menu.open = false);
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        close();
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) close();
+    });
+  }
+
+  // Current-section highlight: the section crossing the middle of the viewport is "current".
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const sections = [...new Set(links.map((l) => l.dataset.nav!))]
+    .map((id) => document.getElementById(id))
+    .filter((s): s is HTMLElement => s !== null);
+
+  if (sections.length) {
+    const setCurrent = (id: string | null) => {
+      for (const link of links) {
+        if (link.dataset.nav === id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => observer.observe(s));
+    // Clear the highlight when scrolled back up into the hero
+    const first = sections[0];
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (first.getBoundingClientRect().top > window.innerHeight / 2) setCurrent(null);
+      },
+      { passive: true },
+    );
+  }
+</script>

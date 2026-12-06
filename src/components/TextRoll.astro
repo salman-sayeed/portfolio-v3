@@ -1,0 +1,10 @@
+---
+// Text-roll label. Put it inside an element with class "roll-trigger" (a link or button);
+// hovering/focusing that element rolls the red copy in. Styles: src/styles/global.css.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<span class="roll"><span>{text}</span><span aria-hidden="true">{text}</span></span>
