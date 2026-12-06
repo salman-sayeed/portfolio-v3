@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Section from './Section.astro';
+import Clock from './Clock.astro';
 // Cutout of salman.png without the old blue band; the red band is drawn in CSS below
 import portrait from '../assets/about/salman-cutout.png';
 import { about } from '../data/about';
@@ -33,7 +34,7 @@ import { site } from '../data/site';
         <div class="flex flex-col gap-1 py-4">
           <dt class="font-mono text-xs text-muted">Local time</dt>
           <dd class="font-mono text-[15px] tabular-nums">
-            <time data-about-clock data-tz={site.timezone}>GMT+6</time>
+            <Clock />
           </dd>
         </div>
         <div class="flex flex-col gap-1 py-4">
@@ -66,27 +67,3 @@ import { site } from '../data/site';
   </div>
 </Section>
 
-<script>
-  // Live Dhaka time with seconds. Without JS the card shows "GMT+6", which is always correct.
-  const clock = document.querySelector<HTMLTimeElement>('[data-about-clock]');
-  if (clock) {
-    const format = new Intl.DateTimeFormat('en-GB', {
-      timeZone: clock.dataset.tz!,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    });
-    const tick = () => {
-      const now = new Date();
-      clock.textContent = `${format.format(now)} GMT+6`;
-      clock.dateTime = now.toISOString();
-    };
-    tick();
-    // Start on the next whole second so the seconds change in step with the system clock
-    setTimeout(() => {
-      tick();
-      setInterval(tick, 1000);
-    }, 1000 - (Date.now() % 1000));
-  }
-</script>

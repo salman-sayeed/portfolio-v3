@@ -1,11 +1,12 @@
 ---
 import { Picture } from 'astro:assets';
 import TextRoll from './TextRoll.astro';
+import Clock from './Clock.astro';
 import heroPhoto from '../assets/hero/hero-dhaka.png';
 import { site } from '../data/site';
 
 const [firstName, ...rest] = site.name.split(' ');
-const lastName = rest.join(" ");
+const lastName = rest.join(' ');
 ---
 
 <section aria-labelledby="hero-name" class="hero mx-auto max-w-6xl px-5 pt-14 pb-20 md:px-8 md:pt-20 lg:pt-24 lg:pb-28">
@@ -88,7 +89,7 @@ const lastName = rest.join(" ");
         <div class="flex items-center justify-between gap-3">
           <dt class="text-xs text-muted">Dhaka</dt>
           <dd class="text-[13px]">
-            <time data-clock data-tz={site.timezone}>GMT+6</time>
+            <Clock />
           </dd>
         </div>
       </dl>
@@ -96,26 +97,3 @@ const lastName = rest.join(" ");
   </div>
 </section>
 
-<script>
-  // Live Dhaka time. Without JS the card shows "GMT+6", which is always correct.
-  const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
-  if (clock) {
-    const timeZone = clock.dataset.tz!;
-    const part = (d: Date, opts: Intl.DateTimeFormatOptions) =>
-      new Intl.DateTimeFormat('en-GB', { timeZone, ...opts }).format(d);
-    const tick = () => {
-      const now = new Date();
-      const day = part(now, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-      const time = part(now, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase();
-      clock.textContent = `${day} · ${time}`;
-      clock.dateTime = now.toISOString();
-    };
-    tick();
-    // Re-sync on each new minute
-    setTimeout(() => {
-      tick();
-      setInterval(tick, 60_000);
-    }, 60_000 - (Date.now() % 60_000));
-  }
-
-</script>

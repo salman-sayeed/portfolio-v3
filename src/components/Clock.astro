@@ -1,0 +1,107 @@
+---
+// Live clock, HH:MM:SS in the site's time zone, followed by a fixed label (e.g. "GMT+6").
+// Each digit that changes rolls up (same motion as the text roll). Without JavaScript only
+// the label shows, which is always correct. Screen readers get a plain "HH:MM" text.
+import { site } from '../data/site';
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = 'GMT+6', class: className } = Astro.props;
+---
+
+<time data-clock data-tz={site.timezone} class:list={['clock tabular-nums', className]}>
+  <span data-clock-sr class="sr-only"></span>
+  <span data-clock-digits aria-hidden="true"></span>
+  <span>{label}</span>
+</time>
+
+<style>
+  .clock [data-clock-digits]:not(:empty) { margin-right: 0.5ch; }
+  /* One box per character: the current digit on top, the next one waiting below */
+  .clock :global(.digit) {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .clock :global(.digit > span) { display: block; }
+  .clock :global(.digit > span + span) { position: absolute; inset: 100% 0 auto 0; }
+  .clock :global(.digit.rolling > span) {
+    transform: translateY(-100%);
+    transition: transform 220ms var(--ease-in-out-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clock :global(.digit.rolling > span) { transform: none; transition: none; }
+  }
+</style>
+
+<script>
+  // One timer drives every clock on the page.
+  const clocks = [...document.querySelectorAll<HTMLTimeElement>('[data-clock]')];
+  if (clocks.length) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const formatters = new Map<string, Intl.DateTimeFormat>();
+    const format = (tz: string) => {
+      if (!formatters.has(tz))
+        formatters.set(tz, new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }));
+      return formatters.get(tz)!;
+    };
+
+    const build = (box: HTMLElement, text: string) => {
+      box.replaceChildren(
+        ...[...text].map((ch) => {
+          const d = document.createElement('span');
+          d.className = 'digit';
+          const cur = document.createElement('span');
+          cur.textContent = ch;
+          d.append(cur, document.createElement('span'));
+          return d;
+        }),
+      );
+    };
+
+    const roll = (digit: HTMLElement, ch: string) => {
+      const [cur, next] = digit.children as unknown as [HTMLElement, HTMLElement];
+      if (reduced.matches) {
+        cur.textContent = ch;
+        return;
+      }
+      next.textContent = ch;
+      digit.classList.add('rolling');
+      setTimeout(() => {
+        // Snap back without a transition: the new digit becomes the current one
+        cur.textContent = ch;
+        digit.classList.remove('rolling');
+      }, 230);
+    };
+
+    const tick = () => {
+      const now = new Date();
+      for (const clock of clocks) {
+        const text = format(clock.dataset.tz!).format(now); // "20:07:05"
+        const box = clock.querySelector<HTMLElement>('[data-clock-digits]')!;
+        const sr = clock.querySelector<HTMLElement>('[data-clock-sr]')!;
+        clock.dateTime = now.toISOString();
+        if (sr.textContent !== text.slice(0, 5)) sr.textContent = text.slice(0, 5);
+        if (box.children.length !== text.length) {
+          build(box, text);
+          continue;
+        }
+        [...text].forEach((ch, i) => {
+          const digit = box.children[i] as HTMLElement;
+          if (digit.firstElementChild!.textContent !== ch) roll(digit, ch);
+        });
+      }
+    };
+
+    tick();
+    // Start on the next whole second so the seconds change in step with the system clock
+    setTimeout(() => {
+      tick();
+      setInterval(tick, 1000);
+    }, 1000 - (Date.now() % 1000));
+  }
+</script>
