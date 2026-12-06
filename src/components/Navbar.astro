@@ -105,7 +105,7 @@ const currentPage = Astro.url.pathname.startsWith('/work') ? 'work' : null;
     });
   }
 
-  // Current-section highlight: the section crossing the middle of the viewport is "current".
+  // Current-section highlight (homepage only).
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
   const sections = [...new Set(links.map((l) => l.dataset.nav!))]
     .map((id) => document.getElementById(id))
@@ -119,23 +119,29 @@ const currentPage = Astro.url.pathname.startsWith('/work') ? 'work' : null;
         else link.removeAttribute('aria-current');
       }
     };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setCurrent(entry.target.id);
-        }
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    sections.forEach((s) => observer.observe(s));
-    // Clear the highlight when scrolled back up into the hero
-    const first = sections[0];
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (first.getBoundingClientRect().top > window.innerHeight / 2) setCurrent(null);
-      },
-      { passive: true },
-    );
+    // Current = the last section whose top has passed 40% of the viewport height.
+    // At the very bottom of the page the last section wins, since a short final
+    // section (Contact) can never reach that line. Above the first section: none.
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.4;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current: string | null = null;
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= line) current = s.id;
+      }
+      if (atBottom) current = sections[sections.length - 1].id;
+      setCurrent(current);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
   }
 </script>
