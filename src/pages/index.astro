@@ -1,16 +1,20 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { nav } from '../data/nav';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- Placeholders so the navbar can be tested; each is replaced by its real section in later steps. -->
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <section class="flex min-h-[70vh] items-center">
+      <p class="font-mono text-xs text-muted">Hero (step 2)</p>
+    </section>
+    {
+      nav.map((item) => (
+        <section id={item.id} class="min-h-[80vh] border-t border-border py-16">
+          <h2 class="text-3xl font-medium tracking-tight">{item.label}</h2>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

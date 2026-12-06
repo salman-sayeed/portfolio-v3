@@ -18,7 +18,7 @@ Also follow AGENTS.md (dev server in background mode, Astro docs links).
 - `src/content/work/<slug>.md`: one file per project; body = case study
 - `src/assets/work/<slug>/`: that project's images (cover.webp + screenshots)
 - `src/assets/hero/`: Dhaka street photo · `src/assets/about/`: portrait
-- `public/`: logo, favicon, resume.pdf
+- `public/`: logo (also the favicon), Salman_Sayeed_Resume.pdf
 - Homepage shows `featured && !draft` sorted by `order`; `/work` lists all non-draft.
 - Lines containing `TODO` are for Salman to write. Never fill them in yourself; render them as-is.
 
