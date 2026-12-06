@@ -18,7 +18,7 @@ const statusClass = {
     <ol data-timeline class="relative flex flex-col gap-10 pl-9 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-px before:bg-border">
       {
         education.map((e) => (
-          <li data-reveal class="relative flex flex-col gap-1.5">
+          <li class="relative flex flex-col gap-1.5">
             <span
               data-timeline-dot
               aria-hidden="true"
@@ -36,10 +36,10 @@ const statusClass = {
     {
       publications.length > 0 && (
         <div class="flex flex-col gap-4">
-          <h3 data-reveal class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">Publications</h3>
+          <h3 class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">Publications</h3>
           <ul class="flex flex-col gap-4">
             {publications.map((p) => (
-              <li data-reveal class="flex flex-col gap-2.5 rounded-xl border border-border bg-surface px-6 py-[22px]">
+              <li class="flex flex-col gap-2.5 rounded-xl border border-border bg-surface px-6 py-[22px]">
                 <div class="flex flex-wrap gap-2 font-mono text-xs">
                   <span class="rounded-full border border-border px-2.5 py-1 text-muted">{p.kind}</span>
                   <span class:list={['rounded-full border px-2.5 py-1', statusClass[p.status]]}>{statusLabel[p.status]}</span>

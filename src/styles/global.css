@@ -80,10 +80,7 @@
 html.lenis { scroll-behavior: auto; }
 
 .motion:not(.motion-ready) [data-hero-line] { transform: translateY(110%); }
-.motion:not(.motion-ready) [data-hero-fade],
-.motion:not(.motion-ready) [data-reveal],
-.motion:not(.motion-ready) .case-study .cs-section { opacity: 0; }
-.motion:not(.motion-ready) [data-wipe] { clip-path: inset(0 100% 0 0); }
+.motion:not(.motion-ready) [data-hero-fade] { opacity: 0; }
 
 /* Card hover: small lift + image zoom (no movement under reduced motion) */
 @media (prefers-reduced-motion: no-preference) {

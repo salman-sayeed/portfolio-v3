@@ -11,11 +11,10 @@ import { brandHover } from '../lib/brands';
     {
       skills.map((g) => (
         <div class="flex flex-col gap-4">
-          <h3 data-reveal class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">{g.group}</h3>
+          <h3 class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">{g.group}</h3>
           <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {g.items.map((s) => (
               <li
-                data-reveal
                 style={`--hover:${s.icon ? brandHover(s.icon) : 'var(--color-text)'}`}
                 class="skill-tile flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-2 py-5 text-center"
               >

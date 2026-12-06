@@ -10,7 +10,7 @@ import { site } from '../data/site';
 <Section id="about" title="About">
   <div class="grid gap-10 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-14">
     <!-- Profile card -->
-    <div data-reveal class="w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-surface">
+    <div class="w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-surface">
       <div class="relative aspect-[456/547] overflow-hidden border-b border-border bg-bg">
         <span
           aria-hidden="true"
@@ -45,14 +45,14 @@ import { site } from '../data/site';
 
     <!-- Text + stats -->
     <div class="flex min-w-0 flex-col gap-10">
-      <div data-reveal class="flex max-w-[680px] flex-col gap-4 text-lg leading-[1.65] text-muted">
+      <div class="flex max-w-[680px] flex-col gap-4 text-lg leading-[1.65] text-muted">
         {about.paragraphs.map((p, i) => <p class:list={[i === 0 && 'text-text']}>{p}</p>)}
       </div>
       {
         about.stats.length > 0 && (
           <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4">
             {about.stats.map((s) => (
-              <li data-reveal class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-5">
+              <li class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-5">
                 <span data-stat class="text-[32px] leading-none font-semibold tracking-[-0.03em] tabular-nums">
                   {s.value}{s.suffix}
                 </span>
