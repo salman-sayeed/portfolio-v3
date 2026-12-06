@@ -79,11 +79,9 @@
    only until motion.ts sets its own inline styles and adds html.motion-ready. */
 html.lenis { scroll-behavior: auto; }
 
-.motion:not(.motion-ready) [data-hero-line] { transform: translateY(110%); }
-.motion:not(.motion-ready) [data-hero-fade],
-.motion:not(.motion-ready) [data-reveal],
-.motion:not(.motion-ready) .case-study .cs-section { opacity: 0; }
-.motion:not(.motion-ready) [data-wipe] { clip-path: inset(0 100% 0 0); }
+.motion:not(.motion-ready) [data-hero-char] { transform: translateY(110%); }
+.motion:not(.motion-ready) [data-hero-fade] { opacity: 0; }
+.motion:not(.motion-ready) [data-heading-line] { transform: translateY(110%); }
 
 /* Card hover: small lift + image zoom (no movement under reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
@@ -95,6 +93,64 @@ html.lenis { scroll-behavior: auto; }
   /* Cross-page view transitions: the project screenshot morphs into the case-study cover */
   @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: var(--ease-in-out-soft); }
+}
+
+/* Selected work: stacking cards (enabled by motion.ts on desktop when the cards fit the screen) */
+.stack-on .stack-item {
+  position: sticky;
+  top: var(--stack-top);
+}
+.stack-on .stack-card { transform-origin: 50% 0; will-change: transform; }
+
+/* Education timeline (motion only): a drawn line over the static track, scaled by --draw
+   (0 → 1, scrubbed in motion.ts); each dot fills red once the line reaches it. */
+.motion [data-timeline]::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: var(--line-x);
+  width: 2px;
+  background: var(--color-muted);
+  transform: scaleY(var(--draw, 0));
+  transform-origin: top;
+}
+[data-timeline-dot] { transition: background-color 250ms, border-color 250ms; }
+.reached > [data-timeline-dot] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+/* Entry text appears as the line reaches its dot and goes again on scroll up.
+   "armed" is added by motion.ts, so the text never stays hidden if the script fails. */
+.armed > li > :not([data-timeline-dot]) {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 350ms var(--ease-out-soft), transform 450ms var(--ease-out-soft);
+}
+.armed > li.reached > :not([data-timeline-dot]) { opacity: 1; transform: none; }
+.armed > li.reached > :nth-child(3) { transition-delay: 40ms; }
+.armed > li.reached > :nth-child(4) { transition-delay: 80ms; }
+.armed > li.reached > :nth-child(5) { transition-delay: 120ms; }
+
+/* Footer: giant wordmark sized to the footer's width (container query units) */
+.footer-inner { container-type: inline-size; }
+.footer-wordmark {
+  font-size: 13cqi;
+  line-height: 0.8;
+  padding-top: 0.04em; /* room for the caps under the mask */
+}
+
+/* Footer curtain (html.curtain is set by motion.ts when the footer fits the screen):
+   the footer is fixed behind the page, and the page leaves room for it at the end. */
+html.curtain [data-footer] {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 0;
+}
+html.curtain [data-page] {
+  margin-bottom: var(--footer-h);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0 0 1.5rem 1.5rem;
 }
 
 /* Signature moment: hovering "Available" lights up the traffic light in the photo */

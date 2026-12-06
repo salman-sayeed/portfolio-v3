@@ -16,8 +16,8 @@ const socialBrand: Record<string, BrandKey> = {
 };
 ---
 
-<footer class="border-t border-border">
-  <div class="mx-auto flex max-w-6xl flex-col gap-12 px-5 pt-14 pb-10 md:px-8">
+<footer data-footer class="border-t border-border bg-bg">
+  <div class="footer-inner mx-auto flex max-w-6xl flex-col gap-12 px-5 pt-14 pb-6 md:px-8">
     <div class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
       <!-- Brand -->
       <a href="/#top" class="flex items-center gap-3 self-start rounded-sm">
@@ -73,5 +73,11 @@ const socialBrand: Record<string, BrandKey> = {
         Back to top
       </a>
     </div>
+
+    <!-- Giant wordmark, full width (sized to the container in global.css). Decorative: the name
+         is already in the footer. With motion on, the letters slide up as the footer is revealed. -->
+    <p aria-hidden="true" class="footer-wordmark -mt-4 overflow-hidden font-bold tracking-[-0.045em] whitespace-nowrap select-none">
+      {[...site.name.toUpperCase()].map((ch) => (ch === ' ' ? <span class="inline-block w-[0.22em]" /> : <span data-wordmark-char class="inline-block">{ch}</span>))}
+    </p>
   </div>
 </footer>

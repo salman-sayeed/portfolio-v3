@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import TextRoll from './TextRoll.astro';
+import Clock from './Clock.astro';
 import heroPhoto from '../assets/hero/hero-dhaka.png';
 import { site } from '../data/site';
 
@@ -17,9 +18,16 @@ const lastName = rest.join(' ');
         id="hero-name"
         class="text-[clamp(3.5rem,11vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
       >
-        <!-- Each line slides up from behind its own mask; the padding keeps descenders (y) unclipped -->
-        <span class="-mb-[0.12em] block overflow-hidden pb-[0.12em]"><span data-hero-line class="block">{firstName}</span></span>
-        <span class="-mb-[0.12em] block overflow-hidden pb-[0.12em]"><span data-hero-line class="block">{lastName}</span></span>
+        <!-- Screen readers get the name once; the letters are visual only. Each letter rises from
+             behind its line's mask, blurred to sharp. The padding keeps descenders and blur unclipped. -->
+        <span class="sr-only">{site.name}</span>
+        {
+          [firstName, lastName].map((word) => (
+            <span aria-hidden="true" class="-mx-[0.08em] -mb-[0.12em] block overflow-hidden px-[0.08em] pb-[0.12em]">
+              {[...word].map((ch) => <span data-hero-char class="inline-block">{ch}</span>)}
+            </span>
+          ))
+        }
       </h1>
       <p data-hero-fade class="text-2xl font-medium text-accent-2">{site.role}</p>
       <p data-hero-fade class="max-w-[520px] text-[19px] leading-relaxed text-muted">{site.tagline}</p>
@@ -81,7 +89,7 @@ const lastName = rest.join(' ');
         <div class="flex items-center justify-between gap-3">
           <dt class="text-xs text-muted">Dhaka</dt>
           <dd class="text-[13px]">
-            <time data-clock data-tz={site.timezone}>GMT+6</time>
+            <Clock />
           </dd>
         </div>
       </dl>
@@ -89,25 +97,3 @@ const lastName = rest.join(' ');
   </div>
 </section>
 
-<script>
-  // Live Dhaka time. Without JS the card shows "GMT+6", which is always correct.
-  const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
-  if (clock) {
-    const timeZone = clock.dataset.tz!;
-    const part = (d: Date, opts: Intl.DateTimeFormatOptions) =>
-      new Intl.DateTimeFormat('en-GB', { timeZone, ...opts }).format(d);
-    const tick = () => {
-      const now = new Date();
-      const day = part(now, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-      const time = part(now, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase();
-      clock.textContent = `${day} · ${time}`;
-      clock.dateTime = now.toISOString();
-    };
-    tick();
-    // Re-sync on each new minute
-    setTimeout(() => {
-      tick();
-      setInterval(tick, 60_000);
-    }, 60_000 - (Date.now() % 60_000));
-  }
-</script>
