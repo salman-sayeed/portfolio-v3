@@ -6,6 +6,7 @@
 //   [data-hero-photo] hero image, scale 1.06 → 1
 //   [data-heading-line] section headings, slide up from behind their own line, once
 //   [data-stack]      Selected work: sticky stacking cards (desktop only)
+//   [data-timeline]   Education: line draws with scroll (scrubbed), dots fill red when reached
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -104,4 +105,24 @@ if (root.classList.contains('motion')) {
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   check();
+
+  // ---------- Education timeline ----------
+  // The line's tip follows a fixed point 70% down the viewport, so it is drawn exactly
+  // as far as you have scrolled; a dot turns red as the tip passes it (and back on scroll up).
+  const timeline = document.querySelector<HTMLElement>('[data-timeline]');
+  if (timeline) {
+    gsap.fromTo(
+      timeline,
+      { '--draw': 0 },
+      { '--draw': 1, ease: 'none', scrollTrigger: { trigger: timeline, start: 'top 70%', end: 'bottom 70%', scrub: true } },
+    );
+    timeline.querySelectorAll<HTMLElement>('[data-timeline-dot]').forEach((dot) => {
+      ScrollTrigger.create({
+        trigger: dot,
+        start: 'center 70%',
+        onEnter: () => dot.classList.add('reached'),
+        onLeaveBack: () => dot.classList.remove('reached'),
+      });
+    });
+  }
 }

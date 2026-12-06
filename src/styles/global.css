@@ -102,6 +102,25 @@ html.lenis { scroll-behavior: auto; }
 }
 .stack-on .stack-card { transform-origin: 50% 0; will-change: transform; }
 
+/* Education timeline (motion only): a drawn line over the static track, scaled by --draw
+   (0 → 1, scrubbed in motion.ts); each dot fills red once the line reaches it. */
+.motion [data-timeline]::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 7px;
+  width: 1px;
+  background: var(--color-muted);
+  transform: scaleY(var(--draw, 0));
+  transform-origin: top;
+}
+[data-timeline-dot] { transition: background-color 250ms, border-color 250ms; }
+[data-timeline-dot].reached {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
 /* Signature moment: hovering "Available" lights up the traffic light in the photo */
 .light-glow {
   position: absolute;
