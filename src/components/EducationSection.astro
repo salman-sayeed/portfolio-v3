@@ -4,6 +4,11 @@ import IconLink from './IconLink.astro';
 import { education } from '../data/education';
 import { publications } from '../data/publications';
 
+const published = publications.filter((p) => p.status === 'published').length;
+const firstYear = education.at(-1)?.years.slice(0, 4);
+const lastYear = education[0]?.years.slice(-4);
+const eduKicker = `${firstYear} – ${lastYear} · ${published} paper${published === 1 ? '' : 's'} published`;
+
 const statusLabel = { published: 'Published', 'under-review': 'Under review', 'in-preparation': 'In preparation', completed: 'Completed' } as const;
 const statusClass = {
   published: 'border-accent-2/45 text-accent-2',
@@ -13,7 +18,7 @@ const statusClass = {
 } as const;
 ---
 
-<Section id="education" title="Education & Research">
+<Section id="education" title="Education & Research" kicker={eduKicker}>
   <div class="flex flex-col gap-14">
     <!-- Timeline, newest at top. Phones: line on the left. Tablet and up: line in the centre,
          entries alternating left and right of it. --line-x is the line's left edge (2px wide),

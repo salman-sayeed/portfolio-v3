@@ -37,6 +37,7 @@
   /* Anchor jumps land below the sticky navbar */
   body { font-size: 1.125rem; }
   [id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  body { overflow-x: clip; } /* full-bleed hero map without a sideways scrollbar */
   ::selection { background: var(--color-accent); color: var(--color-bg); }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
 }

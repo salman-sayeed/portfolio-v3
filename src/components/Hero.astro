@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import TextRoll from './TextRoll.astro';
 import Clock from './Clock.astro';
+import DhakaMap from './DhakaMap.astro';
 import heroPhoto from '../assets/hero/hero-dhaka.png';
 import { site } from '../data/site';
 
@@ -9,7 +10,8 @@ const [firstName, ...rest] = site.name.split(' ');
 const lastName = rest.join(' ');
 ---
 
-<section aria-labelledby="hero-name" class="hero shell flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center py-14 md:py-20 lg:py-12">
+<section aria-labelledby="hero-name" class="hero shell relative isolate flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center py-14 md:py-20 lg:py-12">
+  <DhakaMap />
   <!-- Fills the screen below the navbar, content centred vertically. Photo column ~38% of the container,
        narrower on short screens so the 4:5 photo + status card still fit (15rem = caption, card, padding). -->
   <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-center lg:gap-[clamp(3rem,5vw,6rem)]">

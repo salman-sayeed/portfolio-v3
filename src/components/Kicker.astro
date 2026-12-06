@@ -1,0 +1,11 @@
+---
+// Small sand label above a section heading: a short line + mono text that adds a fact,
+// never just repeats the heading (e.g. "Featured · 3 of 5 projects").
+interface Props { text: string }
+const { text } = Astro.props;
+---
+
+<p data-kicker class="flex items-center gap-3 font-mono text-[0.8125rem] tracking-[0.12em] text-accent-2 uppercase">
+  <span aria-hidden="true" class="h-px w-8 bg-accent-2/70"></span>
+  {text}
+</p>

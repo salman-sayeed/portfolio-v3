@@ -4,9 +4,11 @@ import BrandIcon from './BrandIcon.astro';
 import Icon from './Icon.astro';
 import { skills } from '../data/skills';
 import { brandHover } from '../lib/brands';
+
+const toolCount = skills.reduce((n, g) => n + g.items.length, 0);
 ---
 
-<Section id="skills" title="Skills">
+<Section id="skills" title="Skills" kicker={`${toolCount} tools I use in real projects`}>
   <!-- One column per group (4 on desktop, 2 on tablets, 1 on phones). Each skill is a row:
        name on the left, small icon on the right. Hover: icon and name in its brand colour. -->
   <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">

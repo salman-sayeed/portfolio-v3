@@ -1,0 +1,71 @@
+---
+// Faint line-art map of central Dhaka behind the hero. A sand-coloured glow follows the cursor,
+// lighting up the streets around it. Roads come from src/data/dhaka-roads.ts (npm run map).
+import { dhakaRoads } from '../data/dhaka-roads';
+const { viewBox, major, minor } = dhakaRoads;
+---
+
+{(major || minor) && (
+  <div class="dhaka-map" aria-hidden="true">
+    <svg viewBox={viewBox} preserveAspectRatio="xMidYMid slice" class="map-base">
+      <path d={minor} class="minor" />
+      <path d={major} class="major" />
+    </svg>
+    <svg viewBox={viewBox} preserveAspectRatio="xMidYMid slice" class="map-glow">
+      <path d={minor} class="minor" />
+      <path d={major} class="major" />
+    </svg>
+  </div>
+)}
+
+<style>
+  .dhaka-map {
+    position: absolute;
+    inset: 0 calc(50% - 50vw); /* full-bleed, even inside the centred container */
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* fade out towards every edge so it never looks like a pasted rectangle */
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%);
+    --mx: -999px;
+    --my: -999px;
+  }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+  .map-base .minor { stroke: var(--color-text); stroke-opacity: 0.045; stroke-width: 0.75; }
+  .map-base .major { stroke: var(--color-text); stroke-opacity: 0.09; stroke-width: 1.25; }
+
+  .map-glow {
+    mask-image: radial-gradient(circle 260px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out-soft);
+  }
+  .map-glow .minor { stroke: var(--color-accent-2); stroke-opacity: 0.35; stroke-width: 0.9; }
+  .map-glow .major { stroke: var(--color-accent-2); stroke-opacity: 0.8; stroke-width: 1.5; }
+  .dhaka-map.is-lit .map-glow { opacity: 1; }
+
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .map-glow { display: none; }
+  }
+</style>
+
+<script>
+  // Move the glow with the pointer (desktop only). rAF keeps it to one update per frame.
+  const map = document.querySelector<HTMLElement>('.dhaka-map');
+  const hero = map?.parentElement;
+  const canHover = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
+  if (map && hero && canHover) {
+    let frame = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = map.getBoundingClientRect();
+        map.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        map.style.setProperty('--my', `${e.clientY - r.top}px`);
+        map.classList.add('is-lit');
+      });
+    });
+    hero.addEventListener('pointerleave', () => map.classList.remove('is-lit'));
+  }
+</script>

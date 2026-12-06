@@ -10,8 +10,8 @@ export const about = {
   // 3–4 stat boxes under the about text. Numbers must be real.
   // value: the number (it will count up from 0 once, in the motion pass); suffix: optional, e.g. '+'.
   stats: [
-    { value: 10, suffix: '+', label: 'Projects Shipped' },
+    { value: 5, label: 'Projects Shipped' },
     { value: 20, suffix: '+', label: 'Technologies & Tools' },
-    { value: 2, suffix: '+', label: 'Years of Experience' },
+    { value: 1, suffix: '+', label: 'Years of Experience' },
   ] as { value: number | string; suffix?: string; label: string }[],
 };
