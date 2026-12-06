@@ -7,21 +7,23 @@ import { brandHover } from '../lib/brands';
 ---
 
 <Section id="skills" title="Skills">
-  <div class="flex flex-col gap-10">
+  <!-- One column per group (4 on desktop, 2 on tablets, 1 on phones). Each skill is a row:
+       name on the left, small icon on the right. Hover: icon in its brand colour, name brightens. -->
+  <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
     {
       skills.map((g) => (
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-3">
           <h3 class="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-muted uppercase">{g.group}</h3>
-          <ul class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2.5 sm:flex sm:flex-wrap">
+          <ul class="flex flex-col border-t border-border">
             {g.items.map((s) => (
               <li
                 style={`--hover:${s.icon ? brandHover(s.icon) : 'var(--color-text)'}`}
-                data-magnetic class="skill-tile flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-surface px-2 py-3.5 text-center sm:w-28"
+                class="skill-row flex items-center justify-between gap-3 border-b border-border py-3"
               >
+                <span class="skill-name text-[0.9375rem] text-text/80">{s.name}</span>
                 <span class="skill-icon text-muted">
-                  {s.icon ? <BrandIcon brand={s.icon} size={24} /> : <Icon name="braces" size={24} />}
+                  {s.icon ? <BrandIcon brand={s.icon} size={18} /> : <Icon name="braces" size={18} />}
                 </span>
-                <span class="text-[0.75rem] leading-tight">{s.name}</span>
               </li>
             ))}
           </ul>
@@ -32,9 +34,9 @@ import { brandHover } from '../lib/brands';
 </Section>
 
 <style>
-  /* Idle: muted icon. Hover: icon in the brand colour, border lit in the same colour. */
-  .skill-tile { transition: border-color 200ms; }
-  .skill-icon { transition: color 200ms; display: inline-flex; }
-  .skill-tile:hover { border-color: color-mix(in srgb, var(--hover) 60%, transparent); }
-  .skill-tile:hover .skill-icon { color: var(--hover); }
+  /* Idle: muted icon. Hover: icon in the brand colour, name in full text colour. */
+  .skill-icon { display: inline-flex; transition: color 200ms; }
+  .skill-name { transition: color 200ms; }
+  .skill-row:hover .skill-icon { color: var(--hover); }
+  .skill-row:hover .skill-name { color: var(--color-text); }
 </style>
