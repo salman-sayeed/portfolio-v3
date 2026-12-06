@@ -21,7 +21,10 @@
 }
 
 @layer base {
+  /* Fluid root size: 16px up to 1280 wide, ~19px at 1920, max 20px. Everything in rem scales
+     with it (media queries don't: they use the browser default, so breakpoints stay put). */
   html {
+    font-size: clamp(16px, calc(10px + 0.46875vw), 20px);
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
@@ -32,9 +35,18 @@
     --nav-h: 4.5rem;
   }
   /* Anchor jumps land below the sticky navbar */
+  body { font-size: 1.125rem; }
   [id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
   ::selection { background: var(--color-accent); color: var(--color-bg); }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+}
+
+/* One page container everywhere (navbar, sections, footer, /work, case studies) */
+@utility shell {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 6rem);
 }
 
 /* Text roll: two stacked copies; hovering the parent .roll-trigger slides both up 100%.
