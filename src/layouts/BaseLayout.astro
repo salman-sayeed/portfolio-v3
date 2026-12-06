@@ -52,10 +52,14 @@ const canonical = new URL(Astro.url.pathname, site.url);
     >
       Skip to content
     </a>
-    <Navbar />
-    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
-      <slot />
-    </main>
+    <!-- The page sits above the footer. With the curtain on (motion.ts), the footer is fixed
+         behind it and the page lifts away at the end to reveal it. -->
+    <div data-page class="relative z-10 flex flex-1 flex-col bg-bg">
+      <Navbar />
+      <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+        <slot />
+      </main>
+    </div>
     <Footer />
     <script>
       import '../scripts/smooth-scroll';

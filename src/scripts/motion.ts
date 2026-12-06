@@ -9,6 +9,7 @@
 //   [data-timeline]   Education: line draws with scroll (scrubbed), dots fill red and entries appear when reached
 //   [data-magnetic]   Skills tiles lean up to 6px toward the cursor (mouse only)
 //   [data-count]      About stats count up from 0 once when visible (the only count-up)
+//   [data-footer]     footer curtain: fixed behind the page, revealed at the end; wordmark letters slide up
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -176,5 +177,49 @@ if (root.classList.contains('motion')) {
     };
     for (const el of counters) render(el, 0, (el.dataset.count!.split('.')[1] ?? '').length);
     onceReached(counters, count);
+  }
+
+  // ---------- Footer curtain ----------
+  // The footer sits fixed behind the page, which leaves room for it at the end, so the page
+  // lifts away to reveal it. Only when the footer fits comfortably on screen; on short
+  // screens it stays a normal footer (the letters still slide up as it scrolls in).
+  const page = document.querySelector<HTMLElement>('[data-page]');
+  const footer = document.querySelector<HTMLElement>('[data-footer]');
+  if (page && footer) {
+    const setCurtain = () => {
+      const h = footer.offsetHeight;
+      root.style.setProperty('--footer-h', `${h}px`);
+      root.classList.toggle('curtain', h <= window.innerHeight * 0.85);
+    };
+    setCurtain();
+    let lastH = footer.offsetHeight;
+    new ResizeObserver(() => {
+      if (footer.offsetHeight === lastH) return;
+      lastH = footer.offsetHeight;
+      setCurtain();
+      ScrollTrigger.refresh();
+    }).observe(footer);
+    window.addEventListener('resize', setCurtain, { passive: true });
+
+    // Letters rise as the footer comes into view: from the page's bottom edge reaching the
+    // bottom of the screen to the footer being fully shown (scrubbed, so it reverses too).
+    const letters = gsap.utils.toArray<HTMLElement>('[data-wordmark-char]', footer);
+    gsap.set(letters, { yPercent: 105 });
+    gsap.to(
+      letters,
+      {
+        yPercent: 0,
+        ease: 'none',
+        stagger: 0.05,
+        scrollTrigger: {
+          trigger: page,
+          start: 'bottom bottom',
+          // finish 40px before the very end so the last letter is fully up at the bottom
+          end: () => `bottom ${window.innerHeight - footer.offsetHeight + 40}px`,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      },
+    );
   }
 }
