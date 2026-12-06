@@ -1,0 +1,65 @@
+---
+import Section from './Section.astro';
+import TextRoll from './TextRoll.astro';
+import { education } from '../data/education';
+import { publications } from '../data/publications';
+
+const statusLabel = { published: 'Published', 'under-review': 'Under review', 'in-preparation': 'In preparation' } as const;
+const statusClass = {
+  published: 'border-accent-2/45 text-accent-2',
+  'under-review': 'border-border text-muted',
+  'in-preparation': 'border-accent/50 text-accent',
+} as const;
+---
+
+<Section id="education" title="Education & Research">
+  <div class="flex flex-col gap-12">
+    <ul class="flex flex-col">
+      {
+        education.map((e) => (
+          <li class="flex flex-wrap justify-between gap-x-6 gap-y-2 border-b border-border py-[18px] first:pt-0">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-xl leading-snug font-semibold">{e.degree}</h3>
+              <p class="text-muted">{e.school}</p>
+            </div>
+            <div class="flex flex-col gap-1 font-mono text-[13px] sm:items-end">
+              <span class="text-muted">{e.years}</span>
+              {e.grade && <span class="text-accent-2">{e.grade}</span>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      publications.length > 0 && (
+        <div class="flex flex-col gap-4">
+          <h3 class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">Publications</h3>
+          <ul class="flex flex-col gap-4">
+            {publications.map((p) => (
+              <li class="flex flex-col gap-2.5 rounded-xl border border-border bg-surface px-6 py-[22px]">
+                <div class="flex flex-wrap gap-2 font-mono text-xs">
+                  <span class="rounded-full border border-border px-2.5 py-1 text-muted">{p.kind}</span>
+                  <span class:list={['rounded-full border px-2.5 py-1', statusClass[p.status]]}>{statusLabel[p.status]}</span>
+                </div>
+                <h4 class="text-[19px] leading-snug font-semibold">{p.title}</h4>
+                <p class="text-[15px] text-muted">{p.venue}</p>
+                {p.link && (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener"
+                    class="roll-trigger roll-same self-start rounded-sm text-[15px] font-semibold text-accent"
+                  >
+                    <TextRoll text="ResearchGate ↗" />
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</Section>
