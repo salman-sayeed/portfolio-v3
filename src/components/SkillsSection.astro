@@ -12,16 +12,16 @@ import { brandHover } from '../lib/brands';
       skills.map((g) => (
         <div class="flex flex-col gap-4">
           <h3 class="font-mono text-[0.8125rem] font-medium tracking-[0.08em] text-muted uppercase">{g.group}</h3>
-          <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          <ul class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2.5 sm:flex sm:flex-wrap">
             {g.items.map((s) => (
               <li
                 style={`--hover:${s.icon ? brandHover(s.icon) : 'var(--color-text)'}`}
-                data-magnetic class="skill-tile flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-2 py-5 text-center"
+                data-magnetic class="skill-tile flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-surface px-2 py-3.5 text-center sm:w-28"
               >
                 <span class="skill-icon text-muted">
-                  {s.icon ? <BrandIcon brand={s.icon} size={32} /> : <Icon name="braces" size={32} />}
+                  {s.icon ? <BrandIcon brand={s.icon} size={24} /> : <Icon name="braces" size={24} />}
                 </span>
-                <span class="text-[0.8125rem] leading-tight">{s.name}</span>
+                <span class="text-[0.75rem] leading-tight">{s.name}</span>
               </li>
             ))}
           </ul>

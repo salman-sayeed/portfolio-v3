@@ -12,20 +12,20 @@ const lastName = rest.join(' ');
 <section aria-labelledby="hero-name" class="hero shell flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center py-14 md:py-20 lg:py-12">
   <!-- Fills the screen below the navbar, content centred vertically. Photo column ~38% of the container,
        narrower on short screens so the 4:5 photo + status card still fit (15rem = caption, card, padding). -->
-  <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+  <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-center lg:gap-[clamp(3rem,5vw,6rem)]">
     <!-- Text -->
-    <div class="flex min-w-0 flex-1 flex-col gap-6">
+    <div class="flex min-w-0 flex-1 flex-col gap-6 lg:max-w-[46rem]">
       <p data-hero-fade class="font-mono text-sm tracking-[0.12em] text-muted uppercase">{site.heroGreeting}</p>
       <h1
         id="hero-name"
-        class="text-[clamp(4.5rem,10vw,12rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
+        class="text-[clamp(4.5rem,10vw,9.5rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
       >
         <!-- Screen readers get the name once; the letters are visual only. Each letter rises from
              behind its line's mask, blurred to sharp. The padding keeps descenders and blur unclipped. -->
         <span class="sr-only">{site.name}</span>
         {
           [firstName, lastName].map((word) => (
-            <span aria-hidden="true" class="-mx-[0.08em] -mb-[0.12em] block overflow-hidden px-[0.08em] pb-[0.12em]">
+            <span aria-hidden="true" class="-mx-[0.08em] -mb-[0.12em] block overflow-hidden whitespace-nowrap px-[0.08em] pb-[0.12em]">
               {[...word].map((ch) => <span data-hero-char class="inline-block">{ch}</span>)}
             </span>
           ))
