@@ -109,8 +109,8 @@ html.lenis { scroll-behavior: auto; }
   position: absolute;
   top: 0.5rem;
   bottom: 0.5rem;
-  left: 7px;
-  width: 1px;
+  left: var(--line-x);
+  width: 2px;
   background: var(--color-muted);
   transform: scaleY(var(--draw, 0));
   transform-origin: top;
