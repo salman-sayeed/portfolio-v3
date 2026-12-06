@@ -10,8 +10,8 @@ const { id, title } = Astro.props;
 const headingId = `${id}-title`;
 ---
 
-<section {id} aria-labelledby={headingId} class="shell pb-24">
-  <div class="flex flex-col gap-8 border-t border-border pt-10 md:gap-10">
+<section {id} aria-labelledby={headingId} class="shell pb-32 md:pb-40">
+  <div class="flex flex-col gap-12 border-t border-border pt-14 md:gap-16 md:pt-20">
     <h2 id={headingId} class="text-[clamp(2.75rem,6vw,6.5rem)] leading-[1.05] font-semibold tracking-[-0.035em]">
       <!-- Mask reveal: the text slides up from behind its own line, once (motion.ts) -->
       <span class="-mb-[0.15em] block overflow-hidden pb-[0.15em]"><span data-heading-line class="block">{title}</span></span>
