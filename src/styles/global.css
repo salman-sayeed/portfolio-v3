@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Design tokens: theme "Dhaka signal". Change colours here, nowhere else. */
+@theme {
+  --color-bg: #0E0E0C;
+  --color-surface: #171715;
+  --color-border: #2A2A27;
+  --color-text: #EDEBE6;
+  --color-muted: #8A8780;
+  --color-accent: #E5484D;   /* signal red: CTA, link hover, focus, "In progress" */
+  --color-accent-2: #D4B483; /* sand: tags, labels, "Completed", available dot */
+
+  /* Satoshi is loaded with @font-face once the files are in src/assets/fonts */
+  --font-sans: "Satoshi", "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+  ::selection { background: var(--color-accent); color: var(--color-bg); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
