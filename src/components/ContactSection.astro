@@ -33,7 +33,7 @@ const cards = [
             data-reveal
             class="contact-card group relative flex items-center gap-4 rounded-xl border border-border bg-surface p-5 transition-colors duration-200 focus-within:border-muted/60 hover:border-muted/60 md:p-6"
           >
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200 group-hover:text-text">
+            <span class="hidden size-11 shrink-0 items-center sm:flex justify-center rounded-full border border-border text-muted transition-colors duration-200 group-hover:text-text">
               <Icon name={c.icon} />
             </span>
             <div class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -43,7 +43,7 @@ const cards = [
                 href={c.href}
                 target={c.external ? '_blank' : undefined}
                 rel={c.external ? 'noopener' : undefined}
-                class="text-[17px] font-medium break-all after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none"
+                class="text-[15px] font-medium [overflow-wrap:anywhere] after:absolute sm:text-[17px] after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none"
               >
                 {c.value}
                 <span class="sr-only">{c.label === 'Resume' ? ' resume' : ''}{c.external ? ' (opens in a new tab)' : ''}</span>

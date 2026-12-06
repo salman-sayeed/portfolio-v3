@@ -8,7 +8,7 @@ import { site } from '../data/site';
 ---
 
 <Section id="about" title="About">
-  <div class="grid gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-14">
+  <div class="grid gap-10 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-14">
     <!-- Profile card -->
     <div data-reveal class="w-full max-w-[420px] overflow-hidden rounded-2xl border border-border bg-surface">
       <div class="relative aspect-[456/547] overflow-hidden border-b border-border bg-bg">
@@ -20,7 +20,7 @@ import { site } from '../data/site';
           src={portrait}
           alt={about.portraitAlt}
           widths={[360, portrait.width]}
-          sizes="(min-width: 1024px) 360px, min(420px, calc(100vw - 2.5rem))"
+          sizes="(min-width: 1024px) 360px, (min-width: 768px) 300px, min(420px, calc(100vw - 2.5rem))"
           class="relative size-full object-cover object-bottom"
         />
       </div>
@@ -50,7 +50,7 @@ import { site } from '../data/site';
       </div>
       {
         about.stats.length > 0 && (
-          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4">
             {about.stats.map((s) => (
               <li data-reveal class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-5">
                 <span data-stat class="text-[32px] leading-none font-semibold tracking-[-0.03em] tabular-nums">
