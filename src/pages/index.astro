@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import WorkSection from '../components/WorkSection.astro';
 import { nav } from '../data/nav';
 ---
 
 <BaseLayout>
   <Hero />
+  <WorkSection />
   <!-- Placeholders so the navbar can be tested; each is replaced by its real section in later steps. -->
   <div class="mx-auto max-w-6xl px-5 md:px-8">
     {
-      nav.map((item) => (
+      nav.filter((item) => item.id !== 'work').map((item) => (
         <section id={item.id} class="min-h-[80vh] border-t border-border py-16">
           <h2 class="text-3xl font-medium tracking-tight">{item.label}</h2>
         </section>

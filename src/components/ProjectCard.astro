@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import TextRoll from './TextRoll.astro';
+import { typeLabel, statusLabel, type Project } from '../lib/work';
+
+interface Props {
+  project: Project;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, summary, type, status, highlights, stack, cover, live, repo } = project.data;
+const caseStudy = `/work/${project.id}`;
+
+const links = [
+  live && { label: 'Live site', href: live },
+  repo && { label: 'GitHub', href: repo },
+].filter(Boolean) as { label: string; href: string }[];
+---
+
+<article
+  class="grid gap-8 rounded-2xl border border-border bg-surface p-5 md:p-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10"
+>
+  <!-- Screenshot -->
+  <a href={caseStudy} tabindex="-1" aria-hidden="true" class="project-cover block self-start overflow-hidden rounded-[10px] border border-border">
+    {
+      cover ? (
+        <Image
+          src={cover}
+          alt=""
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 1024px) 560px, calc(100vw - 4rem)"
+          class="aspect-16/10 size-full object-cover"
+        />
+      ) : (
+        <div class="flex aspect-16/10 items-center justify-center bg-bg">
+          <span class="font-mono text-xs text-muted">{title}</span>
+        </div>
+      )
+    }
+  </a>
+
+  <!-- Details -->
+  <div class="flex min-w-0 flex-col gap-[18px]">
+    <div class="flex flex-wrap gap-2 font-mono text-xs">
+      <span class="rounded-full border border-border px-2.5 py-1 text-muted">{typeLabel[type]}</span>
+      <span
+        class:list={[
+          'rounded-full border px-2.5 py-1',
+          status === 'completed' ? 'border-accent-2/45 text-accent-2' : 'border-accent/50 text-accent',
+        ]}
+      >
+        {statusLabel[status]}
+      </span>
+    </div>
+
+    <Heading class="text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[32px]">
+      <a href={caseStudy} class="rounded-sm hover:text-text">{title}</a>
+    </Heading>
+
+    <p class="text-[17px] leading-relaxed text-muted">{summary}</p>
+
+    <ul class="flex flex-col gap-2">
+      {
+        highlights.map((h) => (
+          <li class="flex items-baseline gap-2.5 leading-normal">
+            <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-accent-2" aria-hidden="true" />
+            {h}
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="flex flex-wrap gap-2" aria-label="Stack">
+      {stack.map((t) => <li class="rounded-md border border-border px-2 py-1 font-mono text-xs text-accent-2">{t}</li>)}
+    </ul>
+
+    <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-1 text-[15px] font-semibold">
+      <a href={caseStudy} class="roll-trigger roll-same rounded-sm text-accent">
+        <TextRoll text="Read case study →" />
+        <span class="sr-only">: {title}</span>
+      </a>
+      {
+        links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener" class="roll-trigger rounded-sm">
+            <TextRoll text={`${l.label} ↗`} />
+            <span class="sr-only">: {title} (opens in a new tab)</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>
