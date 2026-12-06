@@ -13,9 +13,9 @@ const { title, summary, type, status, highlights, stack, cover, live, repo } = p
 const caseStudy = `/work/${project.id}`;
 
 const links = [
-  live && { label: 'Live site', href: live, icon: 'globe', hover: 'accent' },
-  repo && { label: 'GitHub', href: repo, icon: 'github', hover: 'text' },
-].filter(Boolean) as { label: string; href: string; icon: 'globe' | 'github'; hover: 'accent' | 'text' }[];
+  live && { label: 'Live site', href: live },
+  repo && { label: 'GitHub', href: repo },
+].filter(Boolean) as { label: string; href: string }[];
 ---
 
 <article
@@ -91,7 +91,11 @@ const links = [
         links.length > 0 && (
           <div class="flex items-center gap-2">
             {links.map((l) => (
-              <IconLink href={l.href} label={`${l.label}: ${title}`} icon={l.icon} hover={l.hover} />
+              l.label === 'GitHub' ? (
+                <IconLink href={l.href} label={`${l.label}: ${title}`} brand="github" />
+              ) : (
+                <IconLink href={l.href} label={`${l.label}: ${title}`} icon="globe" />
+              )
             ))}
           </div>
         )

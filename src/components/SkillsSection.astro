@@ -1,17 +1,41 @@
 ---
 import Section from './Section.astro';
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
 import { skills } from '../data/skills';
+import { brandHover } from '../lib/brands';
 ---
 
 <Section id="skills" title="Skills">
-  <div class="grid gap-8 sm:grid-cols-2">
+  <div class="flex flex-col gap-10">
     {
       skills.map((g) => (
-        <div data-reveal class="flex flex-col gap-3">
-          <h3 class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">{g.group}</h3>
-          <p class="text-lg leading-relaxed">{g.items.join(', ')}</p>
+        <div class="flex flex-col gap-4">
+          <h3 data-reveal class="font-mono text-[13px] font-medium tracking-[0.08em] text-muted uppercase">{g.group}</h3>
+          <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+            {g.items.map((s) => (
+              <li
+                data-reveal
+                style={`--hover:${s.icon ? brandHover(s.icon) : 'var(--color-text)'}`}
+                class="skill-tile flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-2 py-5 text-center"
+              >
+                <span class="skill-icon text-muted">
+                  {s.icon ? <BrandIcon brand={s.icon} size={32} /> : <Icon name="braces" size={32} />}
+                </span>
+                <span class="text-[13px] leading-tight">{s.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       ))
     }
   </div>
 </Section>
+
+<style>
+  /* Idle: muted icon. Hover: icon in the brand colour, border lit in the same colour. */
+  .skill-tile { transition: border-color 200ms; }
+  .skill-icon { transition: color 200ms; display: inline-flex; }
+  .skill-tile:hover { border-color: color-mix(in srgb, var(--hover) 60%, transparent); }
+  .skill-tile:hover .skill-icon { color: var(--hover); }
+</style>

@@ -80,7 +80,7 @@ const more = stack.length - shown.length;
         (live || repo) && (
           <div class="relative z-10 flex items-center gap-2">
             {live && <IconLink href={live} label={`Live site: ${title}`} icon="globe" />}
-            {repo && <IconLink href={repo} label={`GitHub: ${title}`} icon="github" hover="text" />}
+            {repo && <IconLink href={repo} label={`GitHub: ${title}`} brand="github" />}
           </div>
         )
       }

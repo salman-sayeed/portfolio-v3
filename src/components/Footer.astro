@@ -1,11 +1,13 @@
 ---
 import TextRoll from './TextRoll.astro';
 import IconLink from './IconLink.astro';
-import Icon, { type IconName } from './Icon.astro';
+import Icon from './Icon.astro';
+import type { BrandKey } from '../lib/brands';
 import { nav } from '../data/nav';
 import { site } from '../data/site';
 
-const socialIcon: Record<string, IconName> = {
+// Footer social label (from site.ts) → brand icon
+const socialBrand: Record<string, BrandKey> = {
   GitHub: 'github',
   LinkedIn: 'linkedin',
   Instagram: 'instagram',
@@ -49,7 +51,11 @@ const socialIcon: Record<string, IconName> = {
           {
             site.socials.map((s) => (
               <li>
-                <IconLink href={s.href} label={s.label} icon={socialIcon[s.label] ?? 'external'} hover="text" />
+                {socialBrand[s.label] ? (
+                  <IconLink href={s.href} label={s.label} brand={socialBrand[s.label]} />
+                ) : (
+                  <IconLink href={s.href} label={s.label} icon="external" hover="text" />
+                )}
               </li>
             ))
           }
