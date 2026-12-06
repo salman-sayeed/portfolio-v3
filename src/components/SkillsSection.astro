@@ -16,7 +16,7 @@ import { brandHover } from '../lib/brands';
             {g.items.map((s) => (
               <li
                 style={`--hover:${s.icon ? brandHover(s.icon) : 'var(--color-text)'}`}
-                class="skill-tile flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-2 py-5 text-center"
+                data-magnetic class="skill-tile flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-2 py-5 text-center"
               >
                 <span class="skill-icon text-muted">
                   {s.icon ? <BrandIcon brand={s.icon} size={32} /> : <Icon name="braces" size={32} />}
