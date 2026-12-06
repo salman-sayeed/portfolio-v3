@@ -4,11 +4,12 @@ import IconLink from './IconLink.astro';
 import { education } from '../data/education';
 import { publications } from '../data/publications';
 
-const statusLabel = { published: 'Published', 'under-review': 'Under review', 'in-preparation': 'In preparation' } as const;
+const statusLabel = { published: 'Published', 'under-review': 'Under review', 'in-preparation': 'In preparation', completed: 'Completed' } as const;
 const statusClass = {
   published: 'border-accent-2/45 text-accent-2',
   'under-review': 'border-border text-muted',
   'in-preparation': 'border-accent/50 text-accent',
+  completed: 'border-accent-2/45 text-accent-2',
 } as const;
 ---
 
@@ -41,7 +42,7 @@ const statusClass = {
                 ]}
               />
               <p class="font-mono text-[0.8125rem] leading-5 text-muted">{e.years}</p>
-              <h3 class="text-[clamp(1.5rem,2.5vw,2.25rem)] leading-tight font-semibold tracking-[-0.02em]">{e.degree}</h3>
+              <h3 class="text-xl leading-snug font-semibold">{e.degree}</h3>
               <p class="text-muted">{e.school}</p>
               {e.grade && <p class="font-mono text-[0.8125rem] text-accent-2">{e.grade}</p>}
             </li>
@@ -57,19 +58,26 @@ const statusClass = {
           <!-- Open entries (no boxes), a hairline between them -->
           <ul class="flex flex-col">
             {publications.map((p) => (
-              <li class="flex flex-col gap-3 border-t border-border py-8 last:border-b">
-                <div class="flex flex-wrap gap-2 font-mono text-xs">
-                  <span class="rounded-full border border-border px-2.5 py-1 text-muted">{p.kind}</span>
-                  <span class:list={['rounded-full border px-2.5 py-1', statusClass[p.status]]}>{statusLabel[p.status]}</span>
-                </div>
-                <h4 class="max-w-[40ch] text-[clamp(1.375rem,2.2vw,2rem)] leading-tight font-semibold tracking-[-0.02em]">{p.title}</h4>
-                <p class="text-[0.9375rem] text-muted">{p.venue}</p>
-                {(p.researchgate || p.link) && (
-                  <div class="mt-1 flex items-center gap-2">
-                    {p.researchgate && <IconLink href={p.researchgate} label={`ResearchGate: ${p.title}`} brand="researchgate" />}
-                    {p.link && <IconLink href={p.link} label={`Publisher page: ${p.title}`} icon="link" />}
+              <li class="grid gap-x-12 gap-y-3 border-t border-border py-8 last:border-b md:grid-cols-[minmax(0,1fr)_auto]">
+                <div class="flex min-w-0 flex-col gap-3">
+                  <div class="flex flex-wrap gap-2 font-mono text-xs">
+                    <span class="rounded-full border border-border px-2.5 py-1 text-muted">{p.kind}</span>
+                    <span class:list={['rounded-full border px-2.5 py-1', statusClass[p.status]]}>{statusLabel[p.status]}</span>
                   </div>
-                )}
+                  <h4 class="max-w-[60ch] text-xl leading-snug font-semibold">{p.title}</h4>
+                  <div class="flex flex-col gap-0.5">
+                    <p class="text-[0.9375rem] text-text/85">{p.venue}</p>
+                    {p.place && <p class="text-[0.9375rem] text-muted">{p.place}</p>}
+                  </div>
+                  {(p.researchgate || p.link) && (
+                    <div class="mt-1 flex items-center gap-2">
+                      {p.researchgate && <IconLink href={p.researchgate} label={`ResearchGate: ${p.title}`} brand="researchgate" />}
+                      {p.link && <IconLink href={p.link} label={`Publisher page: ${p.title}`} icon="link" />}
+                    </div>
+                  )}
+                </div>
+                {/* Date on the right from tablet up (like Experience); under the place on phones */}
+                {p.date && <p class="font-mono text-[0.8125rem] text-muted md:pt-1 md:text-right">{p.date}</p>}
               </li>
             ))}
           </ul>
