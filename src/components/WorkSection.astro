@@ -1,6 +1,5 @@
 ---
 import ProjectCard from './ProjectCard.astro';
-import TextRoll from './TextRoll.astro';
 import { getFeaturedWork } from '../lib/work';
 
 const projects = await getFeaturedWork();
@@ -14,8 +13,8 @@ const projects = await getFeaturedWork();
       {projects.map((project) => <ProjectCard project={project} />)}
     </div>
 
-    <a data-reveal href="/work" class="roll-trigger self-start rounded-sm text-[15px] font-semibold text-muted">
-      <TextRoll text="View all work →" />
+    <a data-reveal href="/work" class="link self-center rounded-sm text-[15px] font-semibold text-muted hover:text-text">
+      View all work →
     </a>
   </div>
 </section>

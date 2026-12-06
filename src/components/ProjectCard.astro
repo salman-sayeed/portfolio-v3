@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import TextRoll from './TextRoll.astro';
+import IconLink from './IconLink.astro';
 import { typeLabel, statusLabel, type Project } from '../lib/work';
 
 interface Props {
@@ -13,9 +13,9 @@ const { title, summary, type, status, highlights, stack, cover, live, repo } = p
 const caseStudy = `/work/${project.id}`;
 
 const links = [
-  live && { label: 'Live site', href: live },
-  repo && { label: 'GitHub', href: repo },
-].filter(Boolean) as { label: string; href: string }[];
+  live && { label: 'Live site', href: live, icon: 'globe', hover: 'accent' },
+  repo && { label: 'GitHub', href: repo, icon: 'github', hover: 'text' },
+].filter(Boolean) as { label: string; href: string; icon: 'globe' | 'github'; hover: 'accent' | 'text' }[];
 ---
 
 <article
@@ -83,18 +83,18 @@ const links = [
       {stack.map((t) => <li class="rounded-md border border-border px-2 py-1 font-mono text-xs text-accent-2">{t}</li>)}
     </ul>
 
-    <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-1 text-[15px] font-semibold">
-      <a href={caseStudy} class="roll-trigger roll-same rounded-sm text-accent">
-        <TextRoll text="Read case study →" />
-        <span class="sr-only">: {title}</span>
+    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+      <a href={caseStudy} class="link rounded-sm text-[15px] font-semibold text-accent">
+        Read case study →<span class="sr-only">: {title}</span>
       </a>
       {
-        links.map((l) => (
-          <a href={l.href} target="_blank" rel="noopener" class="roll-trigger rounded-sm">
-            <TextRoll text={`${l.label} ↗`} />
-            <span class="sr-only">: {title} (opens in a new tab)</span>
-          </a>
-        ))
+        links.length > 0 && (
+          <div class="flex items-center gap-2">
+            {links.map((l) => (
+              <IconLink href={l.href} label={`${l.label}: ${title}`} icon={l.icon} hover={l.hover} />
+            ))}
+          </div>
+        )
       }
     </div>
   </div>
