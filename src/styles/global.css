@@ -116,10 +116,21 @@ html.lenis { scroll-behavior: auto; }
   transform-origin: top;
 }
 [data-timeline-dot] { transition: background-color 250ms, border-color 250ms; }
-[data-timeline-dot].reached {
+.reached > [data-timeline-dot] {
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
+/* Entry text appears as the line reaches its dot and goes again on scroll up.
+   "armed" is added by motion.ts, so the text never stays hidden if the script fails. */
+.armed > li > :not([data-timeline-dot]) {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 350ms var(--ease-out-soft), transform 450ms var(--ease-out-soft);
+}
+.armed > li.reached > :not([data-timeline-dot]) { opacity: 1; transform: none; }
+.armed > li.reached > :nth-child(3) { transition-delay: 40ms; }
+.armed > li.reached > :nth-child(4) { transition-delay: 80ms; }
+.armed > li.reached > :nth-child(5) { transition-delay: 120ms; }
 
 /* Signature moment: hovering "Available" lights up the traffic light in the photo */
 .light-glow {

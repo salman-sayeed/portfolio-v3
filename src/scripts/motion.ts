@@ -6,7 +6,7 @@
 //   [data-hero-photo] hero image, scale 1.06 → 1
 //   [data-heading-line] section headings, slide up from behind their own line, once
 //   [data-stack]      Selected work: sticky stacking cards (desktop only)
-//   [data-timeline]   Education: line draws with scroll (scrubbed), dots fill red when reached
+//   [data-timeline]   Education: line draws with scroll (scrubbed), dots fill red and entries appear when reached
 //   [data-magnetic]   Skills tiles lean up to 6px toward the cursor (mouse only)
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -117,12 +117,15 @@ if (root.classList.contains('motion')) {
       { '--draw': 0 },
       { '--draw': 1, ease: 'none', scrollTrigger: { trigger: timeline, start: 'top 70%', end: 'bottom 70%', scrub: true } },
     );
+    // Each entry (dot + text) appears when the line reaches its dot, and hides again on scroll up
+    timeline.classList.add('armed');
     timeline.querySelectorAll<HTMLElement>('[data-timeline-dot]').forEach((dot) => {
+      const entry = dot.closest('li')!;
       ScrollTrigger.create({
         trigger: dot,
         start: 'center 70%',
-        onEnter: () => dot.classList.add('reached'),
-        onLeaveBack: () => dot.classList.remove('reached'),
+        onEnter: () => entry.classList.add('reached'),
+        onLeaveBack: () => entry.classList.remove('reached'),
       });
     });
   }
