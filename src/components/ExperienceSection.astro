@@ -10,18 +10,18 @@ import { experience } from '../data/experience';
       experience.map((job) => (
         <li class="flex flex-col gap-4">
           <div class="flex flex-col gap-2">
-            <h3 class="text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[30px]">{job.role}</h3>
+            <h3 class="text-[1.625rem] leading-tight font-semibold tracking-[-0.02em] md:text-[1.875rem]">{job.role}</h3>
             <div class="flex items-center gap-3">
               <p class="text-lg font-medium">{job.company}</p>
               {job.website && <IconLink href={job.website} label={`${job.company} website`} icon="globe" size={36} />}
             </div>
-            <p class="font-mono text-[13px] text-muted">
+            <p class="font-mono text-[0.8125rem] text-muted">
               {job.period}
               {job.type && <><span aria-hidden="true"> · </span><span class="sr-only">, </span>{job.type}</>}
             </p>
-            {job.address && <p class="text-[15px] text-muted">{job.address}</p>}
+            {job.address && <p class="text-[0.9375rem] text-muted">{job.address}</p>}
           </div>
-          <ul class="flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-[17px] leading-relaxed text-muted marker:text-accent-2">
+          <ul class="flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-lg leading-relaxed text-muted marker:text-accent-2">
             {job.points.map((point) => <li>{point}</li>)}
           </ul>
         </li>

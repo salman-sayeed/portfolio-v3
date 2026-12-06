@@ -26,7 +26,7 @@ const more = stack.length - shown.length;
             src={cover}
             alt=""
             widths={[400, 600, 800, 1100]}
-            sizes="(min-width: 768px) 540px, calc(100vw - 4.5rem)"
+            sizes="(min-width: 768px) min(43vw, 740px), calc(100vw - 4.5rem)"
             class="card-img aspect-16/10 w-full object-cover"
           />
         ) : (
@@ -49,7 +49,7 @@ const more = stack.length - shown.length;
       </span>
     </div>
 
-    <h2 class="text-[22px] leading-tight font-semibold tracking-[-0.02em]">
+    <h2 class="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em]">
       <a
         href={`/work/${project.id}`}
         class="transition-colors duration-200 group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none"
@@ -75,7 +75,7 @@ const more = stack.length - shown.length;
     <!-- The title link already covers the card, so this label is visual only (one tab stop);
          the icon links sit above the stretched link (z-10) so they stay clickable. -->
     <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
-      <span aria-hidden="true" class="link text-[15px] font-semibold text-accent group-hover:decoration-current">Read case study →</span>
+      <span aria-hidden="true" class="link text-[0.9375rem] font-semibold text-accent group-hover:decoration-current">Read case study →</span>
       {
         (live || repo) && (
           <div class="relative z-10 flex items-center gap-2">

@@ -5,9 +5,9 @@ import { getFeaturedWork } from '../lib/work';
 const projects = await getFeaturedWork();
 ---
 
-<section id="work" aria-labelledby="work-title" class="mx-auto max-w-6xl px-5 pb-24 md:px-8">
+<section id="work" aria-labelledby="work-title" class="shell pb-24">
   <div class="flex flex-col gap-10 border-t border-border pt-10">
-    <h2 id="work-title" class="text-[32px] font-semibold tracking-[-0.03em] md:text-[40px]">
+    <h2 id="work-title" class="text-[clamp(2.75rem,6vw,6.5rem)] leading-[1.05] font-semibold tracking-[-0.035em]">
       <span class="-mb-[0.15em] block overflow-hidden pb-[0.15em]"><span data-heading-line class="block">Selected work</span></span>
     </h2>
 
@@ -26,7 +26,7 @@ const projects = await getFeaturedWork();
       }
     </div>
 
-    <a href="/work" class="link self-center rounded-sm text-[15px] font-semibold text-muted hover:text-text">
+    <a href="/work" class="link self-center rounded-sm text-[0.9375rem] font-semibold text-muted hover:text-text">
       View all work →
     </a>
   </div>

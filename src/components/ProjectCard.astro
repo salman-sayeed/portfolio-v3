@@ -35,7 +35,7 @@ const links = [
           src={cover}
           alt=""
           widths={[480, 720, 960, 1280]}
-          sizes="(min-width: 1024px) 560px, calc(100vw - 4rem)"
+          sizes="(min-width: 1024px) min(48vw, 760px), calc(100vw - 4rem)"
           class="card-img aspect-16/10 size-full object-cover"
         />
       ) : (
@@ -47,7 +47,7 @@ const links = [
   </a>
 
   <!-- Details -->
-  <div class="flex min-w-0 flex-col gap-[18px]">
+  <div class="flex min-w-0 flex-col gap-[1.125rem]">
     <div class="flex flex-wrap gap-2 font-mono text-xs">
       <span class="rounded-full border border-border px-2.5 py-1 text-muted">{typeLabel[type]}</span>
       <span
@@ -60,11 +60,11 @@ const links = [
       </span>
     </div>
 
-    <Heading class="text-[26px] leading-tight font-semibold tracking-[-0.02em] md:text-[32px]">
+    <Heading class="text-[1.625rem] leading-tight font-semibold tracking-[-0.02em] md:text-[2rem]">
       <a href={caseStudy} class="rounded-sm hover:text-text">{title}</a>
     </Heading>
 
-    <p class="text-[17px] leading-relaxed text-muted">{summary}</p>
+    <p class="text-lg leading-relaxed text-muted">{summary}</p>
 
     <ul class="flex flex-col gap-2">
       {
@@ -82,7 +82,7 @@ const links = [
     </ul>
 
     <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
-      <a href={caseStudy} class="link rounded-sm text-[15px] font-semibold text-accent">
+      <a href={caseStudy} class="link rounded-sm text-[0.9375rem] font-semibold text-accent">
         Read case study →<span class="sr-only">: {title}</span>
       </a>
       {

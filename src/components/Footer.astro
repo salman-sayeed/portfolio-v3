@@ -17,7 +17,7 @@ const socialBrand: Record<string, BrandKey> = {
 ---
 
 <footer data-footer class="border-t border-border bg-bg">
-  <div class="footer-inner mx-auto flex max-w-6xl flex-col gap-12 px-5 pt-14 pb-6 md:px-8">
+  <div class="footer-inner shell flex flex-col gap-12 pt-14 pb-6">
     <div class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
       <!-- Brand -->
       <a href="/#top" class="flex items-center gap-3 self-start rounded-sm">
@@ -31,7 +31,7 @@ const socialBrand: Record<string, BrandKey> = {
       <!-- Quick links -->
       <nav aria-labelledby="footer-links-title" class="flex flex-col gap-4">
         <h2 id="footer-links-title" class="font-mono text-xs text-muted">Quick links</h2>
-        <ul class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] font-bold">
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[0.9375rem] font-bold">
           {
             nav.map((item) => (
               <li>

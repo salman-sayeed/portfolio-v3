@@ -149,3 +149,34 @@ Everywhere else (cards, socials, case-study links, contact) use colour/underline
    and a giant full-width "SALMAN SAYEED" wordmark slides up letter by letter.
 10. Project and contact cards: soft spotlight (radial highlight follows the cursor), very subtle.
 All: GPU-friendly (transform/opacity), no layout thrash, reduced-motion fallback, nothing blocks reading.
+
+---
+
+# Revision 2 (6 Dec night). Overrides anything above that conflicts.
+
+## A. Scale for big screens (do this first)
+- Fluid root size in global.css: `html { font-size: clamp(16px, calc(10px + 0.46875vw), 20px); }`
+  (16px at 1280 wide, ~19px at 1920). Everything in rem scales with it. Never set text in px.
+- One container everywhere: `max-width: 1600px; padding-inline: clamp(1.25rem, 5vw, 6rem)`. Replace every
+  max-w-6xl / max-w-5xl section wrapper with it. Long text (paragraphs) keeps its own max-width ~65ch.
+- Hero fills the screen: `min-height: calc(100svh - var(--nav-h))`, content vertically centred.
+- Hero name: `clamp(4.5rem, 10vw, 12rem)`. Section headings: `clamp(2.75rem, 6vw, 6.5rem)`.
+  Body: 1.125rem. Hero photo column grows with the screen (about 38% of the container width).
+
+## B. Hero colour reveal
+- Hero colour reveal: the hero photo is black-and-white; a soft circle (~180px) around the cursor reveals
+  the COLOUR version of the same photo (src/assets/hero/hero-dhaka-color.*), via a CSS mask on a stacked
+  image that follows the pointer. Touch/reduced motion: no reveal, B&W only.
+- (Removed by Salman: no Bangla name, no photo bands, no scrolling text band.)
+
+## C. Project media
+- Project cards show real screenshots in a device frame (laptop for web, browser-extension popup for
+  AppliCliq). Hover video is undecided: do NOT build it unless Salman asks.
+- No grey placeholder boxes may ship. A project without media shows a big typographic cover
+  (project name huge, cropped) instead.
+
+## D. Variety, not boxes everywhere
+- Not every section is a bordered card grid. Experience and Education = open layout with big type.
+  Keep bordered cards only for projects, skills tiles and contact.
+- Use the accent colours with more intent: each section heading has its index word or one key word in sand,
+  section dividers are a red 1px line that draws in.

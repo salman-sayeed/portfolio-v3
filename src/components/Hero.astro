@@ -9,14 +9,16 @@ const [firstName, ...rest] = site.name.split(' ');
 const lastName = rest.join(' ');
 ---
 
-<section aria-labelledby="hero-name" class="hero mx-auto max-w-6xl px-5 pt-14 pb-20 md:px-8 md:pt-20 lg:pt-24 lg:pb-28">
-  <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:gap-16">
+<section aria-labelledby="hero-name" class="hero shell flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center py-14 md:py-20 lg:py-12">
+  <!-- Fills the screen below the navbar, content centred vertically. Photo column ~38% of the container,
+       narrower on short screens so the 4:5 photo + status card still fit (15rem = caption, card, padding). -->
+  <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
     <!-- Text -->
     <div class="flex min-w-0 flex-1 flex-col gap-6">
       <p data-hero-fade class="font-mono text-sm tracking-[0.12em] text-muted uppercase">{site.heroGreeting}</p>
       <h1
         id="hero-name"
-        class="text-[clamp(3.5rem,11vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
+        class="text-[clamp(4.5rem,10vw,12rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
       >
         <!-- Screen readers get the name once; the letters are visual only. Each letter rises from
              behind its line's mask, blurred to sharp. The padding keeps descenders and blur unclipped. -->
@@ -30,11 +32,11 @@ const lastName = rest.join(' ');
         }
       </h1>
       <p data-hero-fade class="text-2xl font-medium text-accent-2">{site.role}</p>
-      <p data-hero-fade class="max-w-[520px] text-[19px] leading-relaxed text-muted">{site.tagline}</p>
+      <p data-hero-fade class="max-w-[65ch] text-[1.1875rem] leading-relaxed text-muted">{site.tagline}</p>
       <div data-hero-fade class="mt-2 flex flex-wrap gap-3">
         <a
           href="#work"
-          class="roll-trigger roll-same inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[15px] leading-6 font-bold border-accent bg-accent text-bg"
+          class="roll-trigger roll-same inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[0.9375rem] leading-6 font-bold border-accent bg-accent text-bg"
         >
           <TextRoll text="See my work" />
         </a>
@@ -42,7 +44,7 @@ const lastName = rest.join(' ');
           href={site.resume}
           target="_blank"
           rel="noopener"
-          class="roll-trigger inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[15px] leading-6 font-bold border-border transition-colors duration-200 hover:border-accent focus-visible:border-accent"
+          class="roll-trigger inline-flex h-12 min-w-36 items-center justify-center rounded-lg border px-6 text-[0.9375rem] leading-6 font-bold border-border transition-colors duration-200 hover:border-accent focus-visible:border-accent"
         >
           <TextRoll text="Resume" />
         </a>
@@ -50,7 +52,7 @@ const lastName = rest.join(' ');
     </div>
 
     <!-- Photo + status -->
-    <div class="flex w-full max-w-[480px] flex-col gap-3 lg:max-w-[400px] lg:flex-[0_1_400px]">
+    <div class="flex w-full max-w-[30rem] flex-col gap-3 lg:w-[min(38%,calc((100svh-var(--nav-h)-15rem)*0.8))] lg:max-w-none lg:shrink-0">
       <figure class="flex flex-col gap-3">
         <div
           data-hero-photo
@@ -62,8 +64,8 @@ const lastName = rest.join(' ');
             alt={site.heroPhotoAlt}
             formats={['avif', 'webp']}
             fallbackFormat="jpg"
-            widths={[400, 600, heroPhoto.width]}
-            sizes="(min-width: 1024px) 400px, min(480px, calc(100vw - 2.5rem))"
+            widths={[400, 600, 800, 1100, heroPhoto.width].filter((w) => w <= heroPhoto.width)}
+            sizes="(min-width: 1024px) 34vw, min(30rem, calc(100vw - 2.5rem))"
             loading="eager"
             fetchpriority="high"
             class="size-full object-cover object-[50%_35%]"
@@ -71,15 +73,15 @@ const lastName = rest.join(' ');
           <!-- Glow over the red traffic light; shows while "Available" is hovered (global.css) -->
           <span class="light-glow" aria-hidden="true"></span>
         </div>
-        <figcaption class="text-right font-mono text-[11px] text-muted/60">Photo: {site.heroPhotoCredit}</figcaption>
+        <figcaption class="text-right font-mono text-[0.6875rem] text-muted/60">Photo: {site.heroPhotoCredit}</figcaption>
       </figure>
 
-      <dl data-hero-fade class="flex flex-col gap-2.5 rounded-[10px] border border-border bg-surface px-[18px] py-4 font-mono">
+      <dl data-hero-fade class="flex flex-col gap-2.5 rounded-[10px] border border-border bg-surface px-[1.125rem] py-4 font-mono">
         {
           site.available && (
             <div data-status class="flex cursor-default items-center justify-between gap-3">
               <dt class="text-xs text-muted">Status</dt>
-              <dd class="flex items-center gap-2 text-[13px]">
+              <dd class="flex items-center gap-2 text-[0.8125rem]">
                 <span class="size-2 rounded-full bg-available" aria-hidden="true" />
                 {site.statusText}
               </dd>
@@ -88,7 +90,7 @@ const lastName = rest.join(' ');
         }
         <div class="flex items-center justify-between gap-3">
           <dt class="text-xs text-muted">Dhaka</dt>
-          <dd class="text-[13px]">
+          <dd class="text-[0.8125rem]">
             <Clock />
           </dd>
         </div>
