@@ -2,6 +2,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
+import { satteri } from '@astrojs/markdown-satteri';
+import { caseStudySections } from './src/lib/case-study-sections.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -32,6 +34,11 @@ export default defineConfig({
       fallbacks: ['ui-monospace', 'monospace'],
     },
   ],
+  markdown: {
+    // Astro's default Markdown engine, plus a plugin that wraps each "##" section
+    // (and "###" hard parts) so the case-study page can lay them out.
+    processor: satteri({ hastPlugins: [caseStudySections] }),
+  },
   vite: {
     plugins: [tailwindcss()],
   },
