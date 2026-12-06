@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import ProjectMedia from '../../components/ProjectMedia.astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAllWork, typeLabel, statusLabel, type Project } from '../../lib/work';
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { project, next } = Astro.props;
-const { title, summary, type, status, role, year, stack, cover, live, repo } = project.data;
+const { title, summary, type, status, role, year, stack, live, repo } = project.data;
 const { Content } = await render(project);
 
 const links = [
@@ -88,25 +88,13 @@ const links = [
     </div>
 
     <!-- Cover: the largest image on the page, so it loads first -->
-    <div class="overflow-hidden rounded-[14px] border border-border bg-surface" style={`view-transition-name: cover-${project.id}`}>
-      {
-        cover ? (
-          <Image
-            src={cover}
-            alt={`${title} screenshot`}
-            widths={[640, 960, 1280, 1920]}
-            sizes="(min-width: 768px) min(90vw, 1408px), calc(100vw - 2.5rem)"
-            loading="eager"
-            fetchpriority="high"
-            class="aspect-2/1 w-full object-cover"
-          />
-        ) : (
-          <div class="flex aspect-2/1 items-center justify-center">
-            <span class="font-mono text-xs text-muted">{title}</span>
-          </div>
-        )
-      }
-    </div>
+    <ProjectMedia
+      project={project}
+      variant="page"
+      alt={`${title} screenshot`}
+      sizes="(min-width: 768px) min(50vw, 820px), calc(100vw - 4rem)"
+      eager
+    />
 
     <!-- Case study body: markdown, wrapped into sections by src/lib/case-study-sections.ts -->
     <div class="case-study flex flex-col gap-14 md:gap-16">

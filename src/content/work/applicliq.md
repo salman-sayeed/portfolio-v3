@@ -11,7 +11,8 @@ highlights:
   - One-click save from any job posting
   - Encrypted Google Drive sync (AES-256-GCM)
   - Gmail status detection without the Gmail API
-# cover: ../../assets/work/applicliq/cover.webp
+# cover: ../../assets/work/applicliq/cover.webp  (a screenshot of just the popup)
+frame: extension
 live: https://applicliq.pages.dev
 # repo: https://github.com/...
 featured: true

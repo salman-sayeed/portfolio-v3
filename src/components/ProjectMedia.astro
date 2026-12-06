@@ -1,0 +1,99 @@
+---
+// A project's picture, used by the homepage card, the /work tile and the case-study cover.
+//   - cover + frame "laptop":    the screenshot on a laptop screen
+//   - cover + frame "extension": a browser bar with the extension popup open, screenshot in the popup
+//   - no cover:                  a typographic cover (the project name, huge and cropped)
+// Frames are drawn in CSS with the site colours; sizes are in cqi (% of this box's width),
+// so the same markup works from a phone tile up to the full-width case-study banner.
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/work';
+
+interface Props {
+  project: Project;
+  variant?: 'card' | 'page';
+  /** `sizes` for the laptop screenshot (roughly the screen's displayed width) */
+  sizes: string;
+  alt?: string;
+  eager?: boolean;
+}
+
+const { project, variant = 'card', sizes, alt = '', eager = false } = Astro.props;
+const { title, cover, frame } = project.data;
+const page = variant === 'page';
+const loading = eager ? 'eager' : 'lazy';
+const priority = eager ? 'high' : 'auto';
+---
+
+<div
+  class:list={[
+    'project-media relative overflow-hidden border border-border',
+    page ? 'aspect-2/1 rounded-[14px]' : 'aspect-16/10 rounded-[10px]',
+    cover ? 'bg-bg' : 'bg-surface',
+  ]}
+  style={`view-transition-name: cover-${project.id}; --device-w: ${page ? '58cqi' : '80cqi'}; --popup-w: ${page ? '20cqi' : '30cqi'}`}
+>
+  {
+    !cover ? (
+      // Typographic cover: decorative, the card/page heading already names the project
+      <span
+        aria-hidden="true"
+        class="card-img absolute -bottom-[0.16em] -left-[0.04em] w-[130cqi] origin-bottom-left text-[24cqi] leading-[0.8] font-bold tracking-[-0.05em] text-text select-none"
+      >
+        {title}
+      </span>
+    ) : frame === 'extension' ? (
+      <div class="absolute inset-0">
+        <!-- Browser top bar: window dots, address bar, extension (puzzle) icon -->
+        <div class="flex h-[9cqi] items-center gap-[2cqi] border-b border-border bg-surface px-[3cqi]">
+          <span class="flex gap-[0.9cqi]" aria-hidden="true">
+            <span class="size-[1.3cqi] rounded-full bg-border" />
+            <span class="size-[1.3cqi] rounded-full bg-border" />
+            <span class="size-[1.3cqi] rounded-full bg-border" />
+          </span>
+          <span class="h-[4.4cqi] flex-1 rounded-full border border-border bg-bg" aria-hidden="true" />
+          <svg viewBox="0 0 24 24" class="size-[3.4cqi] text-muted" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4h2a2 2 0 1 0 0-4H6V6h4z" />
+          </svg>
+        </div>
+        <!-- The popup, hanging from the extension icon; long popups run off the bottom edge -->
+        <div class="absolute top-[7.5cqi] right-[3cqi] w-(--popup-w) overflow-hidden rounded-[1.4cqi] border border-border bg-surface">
+          <Image
+            src={cover}
+            alt={alt}
+            widths={[320, 480, 720]}
+            sizes={page ? '(min-width: 768px) 18rem, 40vw' : '(min-width: 768px) 14rem, 30vw'}
+            loading={loading}
+            fetchpriority={priority}
+            class="card-img block h-auto w-full"
+          />
+        </div>
+      </div>
+    ) : (
+      <div class="absolute inset-x-0 top-1/2 mx-auto w-(--device-w) -translate-y-1/2">
+        <!-- Laptop: screen with bezel and camera dot, then the base with a thumb notch -->
+        <div class="relative rounded-t-[2cqi] border border-border bg-surface p-[1.6cqi] pt-[2.4cqi]">
+          <span class="absolute top-[0.8cqi] left-1/2 size-[0.8cqi] -translate-x-1/2 rounded-full bg-border" aria-hidden="true" />
+          <div class="aspect-16/10 overflow-hidden rounded-[0.6cqi] bg-bg">
+            <Image
+              src={cover}
+              alt={alt}
+              widths={[480, 720, 960, 1280, 1600]}
+              sizes={sizes}
+              loading={loading}
+              fetchpriority={priority}
+              class="card-img size-full object-cover object-top"
+            />
+          </div>
+        </div>
+        <div class="relative -mx-[7%] h-[2.2cqi] rounded-b-[1.4cqi] border border-t-0 border-border bg-border" aria-hidden="true">
+          <span class="absolute top-0 left-1/2 h-[0.7cqi] w-[14%] -translate-x-1/2 rounded-b-[0.7cqi] bg-surface" />
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  /* cqi units inside resolve against this box's width */
+  .project-media { container-type: inline-size; }
+</style>
