@@ -10,20 +10,61 @@
   --color-accent: #E5484D;   /* signal red: CTA, link hover, focus, "In progress" */
   --color-accent-2: #D4B483; /* sand: tags, labels, "Completed", available dot */
 
-  /* Satoshi is loaded with @font-face once the files are in src/assets/fonts */
-  --font-sans: "Satoshi", "Hanken Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* --font-satoshi / --font-jetbrains come from the Fonts API (astro.config.mjs) */
+  --font-sans: var(--font-satoshi); /* fallbacks are set in astro.config.mjs */
+  --font-mono: var(--font-jetbrains);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
-  html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth; /* replaced by Lenis in the motion pass */
+    --nav-h: 4rem;
+  }
+  /* Anchor jumps land below the sticky navbar */
+  [id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
   ::selection { background: var(--color-accent); color: var(--color-bg); }
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+}
+
+/* Text roll: two stacked copies; hovering the parent .roll-trigger slides both up 100%.
+   Markup lives in src/components/TextRoll.astro. */
+@layer components {
+  .roll {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .roll > span {
+    display: block;
+    transition: transform 350ms var(--ease-in-out-soft);
+  }
+  .roll > span + span {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    color: var(--color-accent);
+  }
+  .roll-trigger:hover .roll > span,
+  .roll-trigger:focus-visible .roll > span {
+    transform: translateY(-100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  /* No movement: the label just turns red */
+  .roll-trigger:hover .roll > span,
+  .roll-trigger:focus-visible .roll > span { transform: none; }
+  .roll-trigger:hover .roll > span:first-child,
+  .roll-trigger:focus-visible .roll > span:first-child { color: var(--color-accent); }
 }
