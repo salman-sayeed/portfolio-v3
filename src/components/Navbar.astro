@@ -2,6 +2,9 @@
 import TextRoll from './TextRoll.astro';
 import { nav } from '../data/nav';
 import { site } from '../data/site';
+
+// On /work and /work/<slug>, the Work link is the current page.
+const currentPage = Astro.url.pathname.startsWith('/work') ? 'work' : null;
 ---
 
 <header class="sticky top-0 z-50 h-(--nav-h) border-b border-border bg-bg/85 backdrop-blur-md">
@@ -23,6 +26,7 @@ import { site } from '../data/site';
               <a
                 href={`/#${item.id}`}
                 data-nav={item.id}
+                aria-current={item.id === currentPage ? 'page' : undefined}
                 class="roll-trigger relative rounded-sm text-muted transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 aria-[current]:text-text aria-[current]:after:scale-x-100"
               >
                 <TextRoll text={item.label} />
@@ -62,6 +66,7 @@ import { site } from '../data/site';
                 <a
                   href={`/#${item.id}`}
                   data-nav={item.id}
+                aria-current={item.id === currentPage ? 'page' : undefined}
                   class="roll-trigger block py-4 text-2xl font-medium tracking-tight text-muted aria-[current]:text-text"
                 >
                   <TextRoll text={item.label} />
@@ -106,7 +111,8 @@ import { site } from '../data/site';
     .map((id) => document.getElementById(id))
     .filter((s): s is HTMLElement => s !== null);
 
-  if (sections.length) {
+  // Only the homepage has the sections; other pages keep the server-set aria-current="page".
+  if (sections.length && location.pathname === '/') {
     const setCurrent = (id: string | null) => {
       for (const link of links) {
         if (link.dataset.nav === id) link.setAttribute('aria-current', 'location');

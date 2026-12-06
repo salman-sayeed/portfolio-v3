@@ -26,3 +26,13 @@ export const statusLabel: Record<Project['data']['status'], string> = {
   completed: 'Completed',
   'in-progress': 'In progress',
 };
+
+export type Category = Project['data']['categories'][number];
+
+// Filter tabs on /work, in display order. The key is what appears in the URL (?tab=web).
+export const categoryLabel: Record<Category, string> = {
+  web: 'Web Apps',
+  devops: 'DevOps & Cloud',
+  'ai-automation': 'AI/ML & Automation',
+  networking: 'Networking',
+};

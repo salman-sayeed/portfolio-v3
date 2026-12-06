@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
+import TextRoll from '../../components/TextRoll.astro';
+import { getAllWork, categoryLabel, type Category } from '../../lib/work';
+import { site } from '../../data/site';
+
+const projects = await getAllWork();
+const count = (n: number) => `${n} ${n === 1 ? 'project' : 'projects'}`;
+
+// Only tabs that have at least one project, in the order of categoryLabel.
+const tabs = (Object.keys(categoryLabel) as Category[])
+  .filter((key) => projects.some((p) => p.data.categories.includes(key)))
+  .map((key) => ({ key, label: categoryLabel[key] }));
+---
+
+<BaseLayout title={`Work · ${site.name.toUpperCase()}`} description={`Projects by ${site.name}.`}>
+  <section aria-labelledby="work-title" class="mx-auto max-w-6xl px-5 pt-14 pb-24 md:px-8 md:pt-20">
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+      <h1 id="work-title" class="text-[40px] leading-none font-semibold tracking-[-0.035em] md:text-[56px]">Work</h1>
+      <p class="font-mono text-sm text-muted">{count(projects.length)}</p>
+    </div>
+
+    <!-- Hidden until JS runs: without JS every project is shown and the buttons would do nothing -->
+    <div
+      data-filter
+      hidden
+      role="group"
+      aria-label="Filter projects by category"
+      class="mt-10 flex flex-wrap gap-2 border-b border-border pb-4"
+    >
+      <button type="button" data-tab="all" aria-pressed="true" class="filter-tab roll-trigger">
+        <TextRoll text="All" />
+      </button>
+      {
+        tabs.map((t) => (
+          <button type="button" data-tab={t.key} aria-pressed="false" class="filter-tab roll-trigger">
+            <TextRoll text={t.label} />
+          </button>
+        ))
+      }
+    </div>
+    <p data-status class="sr-only" aria-live="polite"></p>
+
+    <ul data-grid class="mt-8 grid gap-6 md:grid-cols-2">
+      {projects.map((project) => <ProjectTile project={project} />)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .filter-tab {
+    position: relative;
+    border-radius: 0.5rem; /* rounded-lg */
+    padding: 0.5rem 0.875rem;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: color 200ms;
+  }
+  /* Same 1px red underline as the current nav link */
+  .filter-tab::after {
+    content: '';
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.25rem;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease-in-out-soft);
+  }
+  .filter-tab[aria-pressed='true'] { color: var(--color-text); }
+  .filter-tab[aria-pressed='true']::after { transform: scaleX(1); }
+</style>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-filter]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-grid] > [data-categories]')];
+
+  if (filter && status) {
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const valid = new Set(buttons.map((b) => b.dataset.tab!));
+
+    const apply = (tab: string, announce: boolean) => {
+      let shown = 0;
+      for (const card of cards) {
+        const match = tab === 'all' || card.dataset.categories!.split(' ').includes(tab);
+        card.hidden = !match;
+        if (match) shown++;
+      }
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
+      if (announce) status.textContent = `Showing ${shown} ${shown === 1 ? 'project' : 'projects'}`;
+    };
+
+    const fromUrl = new URLSearchParams(location.search).get('tab') ?? 'all';
+    apply(valid.has(fromUrl) ? fromUrl : 'all', false);
+    filter.hidden = false;
+
+    filter.addEventListener('click', (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-tab]');
+      if (!button) return;
+      const tab = button.dataset.tab!;
+      apply(tab, true);
+      // Shareable URL; replaceState so Back doesn't step through every tab click
+      const url = new URL(location.href);
+      if (tab === 'all') url.searchParams.delete('tab');
+      else url.searchParams.set('tab', tab);
+      history.replaceState(null, '', url);
+    });
+  }
+</script>
