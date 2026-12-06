@@ -2,44 +2,82 @@
 import Section from './Section.astro';
 import IconLink from './IconLink.astro';
 import { experience } from '../data/experience';
+
+// 'YYYY-MM' → "Sep 2026"; and the length of a job, counting both end months ("4 mo", "1 yr 2 mo")
+const month = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const months = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  return y * 12 + (m - 1);
+};
+const now = new Date();
+const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+const length = (start: string, end: string | null) => {
+  const total = months(end ?? thisMonth) - months(start) + 1;
+  const y = Math.floor(total / 12);
+  const m = total % 12;
+  return [y && `${y} yr`, m && `${m} mo`].filter(Boolean).join(' ');
+};
 ---
 
 <Section id="experience" title="Experience">
-  <!-- Each job is indented a little from the heading. Desktop: title, company and points on the
-       left; period and address on the right. Phones: period and address sit under the company. -->
-  <ol class="flex flex-col gap-14">
+  <!-- Timeline: a ring dot per job on a thin line (red ring = current job). Desktop: company,
+       period and address on the left; title, points and tags on the right. Phones: one column. -->
+  <ol class="flex flex-col gap-16 pl-4 md:pl-10">
     {
-      experience.map((job) => (
-        <li class="grid gap-x-12 gap-y-5 pl-4 md:grid-cols-[minmax(0,1fr)_auto] md:pl-10">
-          <div class="flex flex-col gap-2">
-            <h3 class="text-[clamp(2rem,4vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{job.role}</h3>
-            <div class="flex items-center gap-3">
-              <p class="text-lg font-medium">{job.company}</p>
-              {job.website && <IconLink href={job.website} label={`${job.company} website`} icon="globe" size={36} />}
+      experience.map((job) => {
+        const current = job.end === null;
+        return (
+          <li class="relative grid gap-x-16 gap-y-6 pl-11 before:absolute before:top-6 before:-bottom-16 before:left-[9px] before:w-px before:bg-border last:before:bottom-0 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+            <span
+              aria-hidden="true"
+              class:list={[
+                'absolute top-1 left-0 size-5 rounded-full border-2 bg-bg',
+                current ? 'border-accent ring-4 ring-accent/15' : 'border-muted',
+              ]}
+            />
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-3">
+                <p class="text-[1.5rem] leading-tight font-semibold tracking-[-0.02em]">{job.company}</p>
+                {job.website && <IconLink href={job.website} label={`${job.company} website`} icon="globe" size={36} />}
+              </div>
+              <p class="font-mono text-[0.8125rem] text-muted">
+                {month(job.start)} – {current ? 'Present' : month(job.end!)}
+                <span aria-hidden="true"> · </span><span class="sr-only">, </span>{length(job.start, job.end)}
+              </p>
+              {job.address && (
+                job.addressLink ? (
+                  <a href={job.addressLink} target="_blank" rel="noopener" class="link w-fit text-[0.9375rem] text-muted hover:text-accent">
+                    {job.address}<span class="sr-only"> (map, opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <p class="text-[0.9375rem] text-muted">{job.address}</p>
+                )
+              )}
             </div>
-          </div>
-          <div class="flex flex-col gap-1 md:col-start-2 md:row-start-1 md:items-end md:pt-3 md:text-right">
-            <p class="font-mono text-[0.8125rem] text-muted">{job.period}</p>
-            {job.address && (
-              job.addressLink ? (
-                <a
-                  href={job.addressLink}
-                  target="_blank"
-                  rel="noopener"
-                  class="link text-[0.9375rem] text-muted hover:text-accent"
-                >
-                  {job.address}<span class="sr-only"> (map, opens in a new tab)</span>
-                </a>
-              ) : (
-                <p class="text-[0.9375rem] text-muted">{job.address}</p>
-              )
-            )}
-          </div>
-          <ul class="flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-lg leading-relaxed text-muted marker:text-accent-2 md:col-start-1">
-            {job.points.map((point) => <li>{point}</li>)}
-          </ul>
-        </li>
-      ))
+
+            <div class="flex min-w-0 flex-col gap-5">
+              <h3 class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(1.625rem,2.4vw,2.125rem)] leading-tight font-semibold tracking-[-0.02em]">
+                {job.role}
+                {current && <span class="rounded-full border border-accent/50 px-2.5 py-0.5 font-mono text-xs font-normal tracking-normal text-accent">Now</span>}
+              </h3>
+              <ul class="flex max-w-[65ch] list-disc flex-col gap-1.5 pl-5 text-lg leading-relaxed text-muted marker:text-accent-2">
+                {job.points.map((point) => <li>{point}</li>)}
+              </ul>
+              {job.tags.length > 0 && (
+                <ul class="flex flex-wrap gap-2 pt-1" aria-label="Skills used">
+                  {job.tags.map((t) => (
+                    <li class="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-xs text-muted">
+                      <span class="size-1.5 rounded-full bg-accent-2" aria-hidden="true" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })
     }
   </ol>
 </Section>
