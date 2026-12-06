@@ -4,6 +4,7 @@
 //   [data-hero-char]  name letters, rise from behind their line's mask, blur → sharp
 //   [data-hero-fade]  hero text/buttons/status card, fade + rise after the name
 //   [data-hero-photo] hero image, scale 1.06 → 1
+//   [data-heading-line] section headings, slide up from behind their own line, once
 //   [data-stack]      Selected work: sticky stacking cards (desktop only)
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -27,6 +28,9 @@ if (root.classList.contains('motion')) {
   gsap.set(chars, { yPercent: 110, filter: 'blur(8px)' });
   gsap.set(fades, { opacity: 0, y: 12 });
   if (photo) gsap.set(photo, { scale: 1.06 });
+
+  const headingLines = gsap.utils.toArray<HTMLElement>('[data-heading-line]');
+  gsap.set(headingLines, { yPercent: 110 });
 
   if (chars.length || fades.length || photo) {
     const tl = gsap.timeline({ defaults: { ease } });
@@ -67,4 +71,37 @@ if (root.classList.contains('motion')) {
       return () => stack.classList.remove('stack-on');
     });
   }
+
+  // ---------- Section headings: mask reveal, once ----------
+  // Lines of one heading go together (Contact has two), so they are handled per heading.
+  const headings = [...new Set(headingLines.map((l) => l.closest('h2')!))];
+  const showHeading = (h: Element, animate: boolean) => {
+    const lines = h.querySelectorAll('[data-heading-line]');
+    if (animate) gsap.to(lines, { yPercent: 0, duration: 0.7, ease, stagger: 0.08, clearProps: 'transform' });
+    else gsap.set(lines, { clearProps: 'transform' });
+  };
+  // A scroll check, not an IntersectionObserver: a jump straight past a heading (nav link,
+  // back button) never "intersects" it, so it would stay hidden. Anything that has reached
+  // 90% of the viewport is revealed (animated if on screen, instantly if already above).
+  let pending = headings;
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const line = window.innerHeight * 0.9;
+    pending = pending.filter((h) => {
+      const r = h.getBoundingClientRect();
+      if (r.top > line) return true;
+      showHeading(h, r.bottom > 0); // once only, never on scroll up
+      return false;
+    });
+    if (!pending.length) window.removeEventListener('scroll', onScroll);
+  };
+  const onScroll = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(check);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  check();
 }

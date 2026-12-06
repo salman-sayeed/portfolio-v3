@@ -81,6 +81,7 @@ html.lenis { scroll-behavior: auto; }
 
 .motion:not(.motion-ready) [data-hero-char] { transform: translateY(110%); }
 .motion:not(.motion-ready) [data-hero-fade] { opacity: 0; }
+.motion:not(.motion-ready) [data-heading-line] { transform: translateY(110%); }
 
 /* Card hover: small lift + image zoom (no movement under reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
