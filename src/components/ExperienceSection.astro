@@ -5,23 +5,37 @@ import { experience } from '../data/experience';
 ---
 
 <Section id="experience" title="Experience">
-  <ol class="flex flex-col gap-12">
+  <!-- Each job is indented a little from the heading. Desktop: title, company and points on the
+       left; period and address on the right. Phones: period and address sit under the company. -->
+  <ol class="flex flex-col gap-14">
     {
       experience.map((job) => (
-        <li class="flex flex-col gap-4">
+        <li class="grid gap-x-12 gap-y-5 pl-4 md:grid-cols-[minmax(0,1fr)_auto] md:pl-10">
           <div class="flex flex-col gap-2">
-            <h3 class="text-[1.625rem] leading-tight font-semibold tracking-[-0.02em] md:text-[1.875rem]">{job.role}</h3>
+            <h3 class="text-[clamp(2rem,4vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{job.role}</h3>
             <div class="flex items-center gap-3">
               <p class="text-lg font-medium">{job.company}</p>
               {job.website && <IconLink href={job.website} label={`${job.company} website`} icon="globe" size={36} />}
             </div>
-            <p class="font-mono text-[0.8125rem] text-muted">
-              {job.period}
-              {job.type && <><span aria-hidden="true"> · </span><span class="sr-only">, </span>{job.type}</>}
-            </p>
-            {job.address && <p class="text-[0.9375rem] text-muted">{job.address}</p>}
           </div>
-          <ul class="flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-lg leading-relaxed text-muted marker:text-accent-2">
+          <div class="flex flex-col gap-1 md:col-start-2 md:row-start-1 md:items-end md:pt-3 md:text-right">
+            <p class="font-mono text-[0.8125rem] text-muted">{job.period}</p>
+            {job.address && (
+              job.addressLink ? (
+                <a
+                  href={job.addressLink}
+                  target="_blank"
+                  rel="noopener"
+                  class="link text-[0.9375rem] text-muted hover:text-accent"
+                >
+                  {job.address}<span class="sr-only"> (map, opens in a new tab)</span>
+                </a>
+              ) : (
+                <p class="text-[0.9375rem] text-muted">{job.address}</p>
+              )
+            )}
+          </div>
+          <ul class="flex max-w-3xl list-disc flex-col gap-1.5 pl-5 text-lg leading-relaxed text-muted marker:text-accent-2 md:col-start-1">
             {job.points.map((point) => <li>{point}</li>)}
           </ul>
         </li>

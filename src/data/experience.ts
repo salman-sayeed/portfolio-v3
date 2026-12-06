@@ -1,14 +1,14 @@
 // Newest first.
 // website: company site (shows a round globe link next to the company name); '' hides it.
-// type: position type, shown after the period, e.g. 'Internship · On-site'.
+// address: shown under the period; addressLink (optional) makes it a map link.
 export const experience = [
   {
     role: 'Full-Stack Developer Intern',
     company: 'Solution Cat Ltd.',
     website: '', // TODO: company website URL
     period: 'Sep 2026 – Dec 2026',
-    type: 'TODO: position type (e.g. Internship · On-site)',
-    address: 'TODO: company address (area, city)',
+    address: 'Panthapath, Dhaka 1215',
+    addressLink: 'https://maps.google.com/?q=Solution+Cat+Limited+Dhaka',
     points: [
       // TODO: rewrite these in your own words
       'Handled client web applications in PHP and Node.js.',
