@@ -3,7 +3,7 @@ import Section from './Section.astro';
 import IconLink from './IconLink.astro';
 import { experience } from '../data/experience';
 
-// 'YYYY-MM' → "Sep 2026"; and the length of a job, counting both end months ("4 mo", "1 yr 2 mo")
+// 'YYYY-MM' → "Sep 2026"; and the length of a job from start month to end month (Sep → Dec = "3 mo")
 const month = (ym: string) =>
   new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const months = (ym: string) => {
@@ -13,7 +13,7 @@ const months = (ym: string) => {
 const now = new Date();
 const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 const length = (start: string, end: string | null) => {
-  const total = months(end ?? thisMonth) - months(start) + 1;
+  const total = Math.max(1, months(end ?? thisMonth) - months(start));
   const y = Math.floor(total / 12);
   const m = total % 12;
   return [y && `${y} yr`, m && `${m} mo`].filter(Boolean).join(' ');

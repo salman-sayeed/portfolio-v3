@@ -9,7 +9,7 @@ export const site = {
   location: 'Dhaka, Bangladesh',
   email: 'ss.salmansayeed@gmail.com',
   // Contact section: first line white, second line muted. Wording from the mockup; change freely.
-  contactHeading: 'Hiring a full-stack developer?',
+  contactHeading: 'Hiring a full-stack engineer?',
   contactSubheading: "Let's talk.",
   resume: '/Salman_Sayeed_Resume.pdf', // the PDF lives in public/
   heroGreeting: "Hello, I'm", // shown in capitals above the name
