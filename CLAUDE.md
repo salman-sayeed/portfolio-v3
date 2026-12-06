@@ -105,18 +105,18 @@ JetBrains Mono only for small metadata (dates, clock, tags). No mono section tit
 - "View all work →" is centred under the cards.
 - Every homepage section (Experience, Skills, Education & Research, About, Contact): heading on top,
   content BELOW it, full width. No heading-left/content-right split anymore.
-- Experience entry: job title (large) → company name → period + position type on one line → address.
+- Experience entry: job title (large) → company name → period → address.
   If the company has a website, a 36px round globe-icon link next to the company name. Data in experience.ts
-  (`website`, `address`, `type` fields).
+  (`website`, `address`, `addressLink` fields). No position type (dropped by Salman). Layout: see Revision 2 D.
 - Education: vertical timeline (line on the left, a dot per entry, newest at top). SSC grade is 4.17/5.
 - Publications: full venue name. Under each, round icon links: ResearchGate (if `researchgate`) and a
   link icon for the publisher/DOI (if `link`). Brand colour on hover. No "target journal" text.
 - About: one card like Salman's v2 "whoami" card, restyled to v3 (no `//` or WHOAMI/UID terminal labels):
   portrait with a red diagonal band behind it, then rows: Location (Dhaka, Bangladesh + coordinates),
-  Local time (live, with seconds), Focus. Beside or under it: the about text, then 3–4 stat boxes that
+  Local time (live, with seconds). No Focus row (dropped by Salman). Beside or under it: the about text, then 3–4 stat boxes that
   count up from 0 once when visible. Stats live in about.ts; numbers must be real (Salman supplies them).
 - Contact: a grid of info cards (Email with copy button, LinkedIn, GitHub, Resume), each with an icon,
-  label, value and an arrow; whole card is the link; subtle spotlight hover.
+  label, value and an arrow; whole card is the link; subtle static tint on hover (no cursor spotlight).
 - Footer: logo + "salman sayeed." wordmark (as navbar), Quick links (Work, Experience, Skills, Education,
   About, Contact), round social icons (brand colour on hover), a Back-to-top button.
   "© 2026 Salman Sayeed". No email, no location.
@@ -134,11 +134,10 @@ Only on: navbar links, buttons (See my work, Resume, mobile Menu) and footer qui
 Everywhere else (cards, socials, case-study links, contact) use colour/underline hovers instead.
 
 ## Signature motion ("long exposure Dhaka"): one idea per section, never two
-1. Hero: thin light trails (1–2px streaks, warm white + signal red, blurred) slide across the lower third of
-   the B&W Dhaka photo like long-exposure traffic. CSS transforms only, random speeds, paused when
-   off-screen, removed under reduced motion. Name letters rise in with a slight blur-to-sharp.
+1. Hero: name letters rise in with a slight blur-to-sharp. (Light trails on the photo: built, then
+   DROPPED by Salman. Do not add them back.)
 2. Live clock (hero status card + About card): HH:MM:SS where each changed digit rolls up (same roll motion).
-3. Site-wide film grain: a tiny static noise texture at 3–4% opacity over everything (pointer-events none).
+3. ~~Site-wide film grain~~: DROPPED by Salman (made him dizzy). Do not add it.
 4. Selected work: sticky stacking cards. Each card pins below the navbar; the next slides up over it while the
    previous scales to ~0.94 and dims. Desktop only; on phones a normal list.
 5. Section headings: mask reveal (text slides up from behind its own line), once.
@@ -147,7 +146,7 @@ Everywhere else (cards, socials, case-study links, contact) use colour/underline
 8. About stats: count up from 0 once (the only count-up on the site).
 9. Footer: curtain reveal. The footer sits fixed behind the page; as you reach the end the page lifts away
    and a giant full-width "SALMAN SAYEED" wordmark slides up letter by letter.
-10. Project and contact cards: soft spotlight (radial highlight follows the cursor), very subtle.
+10. ~~Card spotlight~~: built, then DROPPED by Salman. Do not add it.
 All: GPU-friendly (transform/opacity), no layout thrash, reduced-motion fallback, nothing blocks reading.
 
 ---
@@ -160,23 +159,28 @@ All: GPU-friendly (transform/opacity), no layout thrash, reduced-motion fallback
 - One container everywhere: `max-width: 1600px; padding-inline: clamp(1.25rem, 5vw, 6rem)`. Replace every
   max-w-6xl / max-w-5xl section wrapper with it. Long text (paragraphs) keeps its own max-width ~65ch.
 - Hero fills the screen: `min-height: calc(100svh - var(--nav-h))`, content vertically centred.
-- Hero name: `clamp(4.5rem, 10vw, 12rem)`. Section headings: `clamp(2.75rem, 6vw, 6.5rem)`.
+- Hero name: `clamp(4.5rem, 10vw, 9.5rem)` (Salman capped it at 9.5rem), no wrapping.
+  Section headings: `clamp(2.75rem, 6vw, 6.5rem)`.
   Body: 1.125rem. Hero photo column grows with the screen (about 38% of the container width).
 
-## B. Hero colour reveal
-- Hero colour reveal: the hero photo is black-and-white; a soft circle (~180px) around the cursor reveals
-  the COLOUR version of the same photo (src/assets/hero/hero-dhaka-color.*), via a CSS mask on a stacked
-  image that follows the pointer. Touch/reduced motion: no reveal, B&W only.
-- (Removed by Salman: no Bangla name, no photo bands, no scrolling text band.)
+## B. Hero colour reveal: DROPPED
+- The cursor colour reveal on the hero photo was built, then DROPPED by Salman ("stacked photo looks bad").
+  The hero photo stays black-and-white only. Do not add it back.
+- (Also removed by Salman: no Bangla name, no photo bands, no scrolling text band.)
 
 ## C. Project media
-- Project cards show real screenshots in a device frame (laptop for web, browser-extension popup for
-  AppliCliq). Hover video is undecided: do NOT build it unless Salman asks.
+- Project cards show the real screenshot plain (cover image, no frame). Laptop and browser-extension
+  frames were built, then DROPPED by Salman. Do not add device frames. One component: ProjectMedia.astro.
+- Hover video is undecided: do NOT build it unless Salman asks.
 - No grey placeholder boxes may ship. A project without media shows a big typographic cover
   (project name huge, cropped) instead.
 
 ## D. Variety, not boxes everywhere
 - Not every section is a bordered card grid. Experience and Education = open layout with big type.
   Keep bordered cards only for projects, skills tiles and contact.
-- Use the accent colours with more intent: each section heading has its index word or one key word in sand,
-  section dividers are a red 1px line that draws in.
+- Experience: title, company and points on the left; period and map-linked address on the right; each job
+  indented a little from the heading. Education: extra space between degrees, open publications (no boxes).
+  About: profile card stays (Revision 1); stats are open numbers with a hairline, no boxes.
+- Spacing: sections are well separated (pb-32 / md:pb-40) with room between heading and content.
+- DROPPED by Salman: sand-coloured heading words (headings stay one colour) and red animated dividers
+  (dividers stay the thin grey line). Do not add them.
