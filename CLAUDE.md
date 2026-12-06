@@ -31,6 +31,15 @@ Also follow AGENTS.md (dev server in background mode, Astro docs links).
   slide up 100% (~350ms, ease-in-out) so the second copy (accent red) rolls in. Pure CSS,
   second copy `aria-hidden="true"`, no movement under reduced motion.
 
+## Locked specs (match these exactly; they came from reviewing the mockup)
+- Mockup canvas: https://claude.ai/artifact/7SZo5b5mbqcVaE2YGoa14H (build from it, not from Tailwind defaults)
+- Browser tab title: `SALMAN SAYEED` (default in BaseLayout); case-study pages may append their own title.
+- Navbar: height 4.5rem (`--nav-h`); logo `/logo.png` at 40px; wordmark "salman sayeed" lowercase,
+  text-xl, bold, tight tracking, with a red (`text-accent`) full stop.
+- Nav links: 15px, bold, muted; current section = text-text + 1px red underline that scales in from the left.
+- Buttons: `rounded-lg` (8px), never `rounded-full`.
+- Text-roll duration: 220ms (`.roll > span` in global.css).
+
 ## Design tokens (defined in `src/styles/global.css` @theme; use the Tailwind classes, no raw hex)
 Warm monochrome base, one primary accent, one secondary accent. No other colours, no gradients.
 bg #0E0E0C · surface #171715 · border #2A2A27 · text #EDEBE6 · muted #8A8780

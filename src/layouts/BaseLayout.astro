@@ -11,7 +11,7 @@ interface Props {
 }
 
 const {
-  title = `${site.name} | ${site.role.replace(/\.$/, '')}`,
+  title = site.name.toUpperCase(),
   description = site.tagline,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);

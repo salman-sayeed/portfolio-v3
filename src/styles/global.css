@@ -27,7 +27,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth; /* replaced by Lenis in the motion pass */
-    --nav-h: 4rem;
+    --nav-h: 4.5rem;
   }
   /* Anchor jumps land below the sticky navbar */
   [id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
@@ -46,7 +46,7 @@
   }
   .roll > span {
     display: block;
-    transition: transform 350ms var(--ease-in-out-soft);
+    transition: transform 220ms var(--ease-in-out-soft);
   }
   .roll > span + span {
     position: absolute;
