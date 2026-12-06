@@ -51,11 +51,11 @@ const socialBrand: Record<string, BrandKey> = {
           {
             site.socials.map((s) => (
               <li>
-                socialBrand[s.label] ? (
+                {socialBrand[s.label] ? (
                   <IconLink href={s.href} label={s.label} brand={socialBrand[s.label]} />
                 ) : (
                   <IconLink href={s.href} label={s.label} icon="external" hover="text" />
-                )
+                )}
               </li>
             ))
           }
