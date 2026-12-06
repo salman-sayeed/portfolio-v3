@@ -8,10 +8,41 @@
 //   [data-stack]      Selected work: sticky stacking cards (desktop only)
 //   [data-timeline]   Education: line draws with scroll (scrubbed), dots fill red and entries appear when reached
 //   [data-magnetic]   Skills tiles lean up to 6px toward the cursor (mouse only)
+//   [data-count]      About stats count up from 0 once when visible (the only count-up)
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Calls `reach(el, onScreen)` once per element when its top reaches 90% of the viewport.
+ * A scroll check rather than an IntersectionObserver: a jump straight past an element
+ * (nav link, back button) never "intersects" it, so it would stay in its hidden state.
+ * onScreen is false when the element was skipped (already above the viewport): show it instantly.
+ */
+function onceReached<T extends Element>(elements: T[], reach: (el: T, onScreen: boolean) => void) {
+  let pending = elements;
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const line = window.innerHeight * 0.9;
+    pending = pending.filter((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top > line) return true;
+      reach(el, r.bottom > 0);
+      return false;
+    });
+    if (!pending.length) window.removeEventListener('scroll', onScroll);
+  };
+  const onScroll = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(check);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  check();
+}
 
 const root = document.documentElement;
 
@@ -82,30 +113,7 @@ if (root.classList.contains('motion')) {
     if (animate) gsap.to(lines, { yPercent: 0, duration: 0.7, ease, stagger: 0.08, clearProps: 'transform' });
     else gsap.set(lines, { clearProps: 'transform' });
   };
-  // A scroll check, not an IntersectionObserver: a jump straight past a heading (nav link,
-  // back button) never "intersects" it, so it would stay hidden. Anything that has reached
-  // 90% of the viewport is revealed (animated if on screen, instantly if already above).
-  let pending = headings;
-  let queued = false;
-  const check = () => {
-    queued = false;
-    const line = window.innerHeight * 0.9;
-    pending = pending.filter((h) => {
-      const r = h.getBoundingClientRect();
-      if (r.top > line) return true;
-      showHeading(h, r.bottom > 0); // once only, never on scroll up
-      return false;
-    });
-    if (!pending.length) window.removeEventListener('scroll', onScroll);
-  };
-  const onScroll = () => {
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(check);
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  check();
+  onceReached(headings, showHeading); // once only, never on scroll up
 
   // ---------- Education timeline ----------
   // The line's tip follows a fixed point 70% down the viewport, so it is drawn exactly
@@ -150,5 +158,23 @@ if (root.classList.contains('motion')) {
         toY(0);
       });
     });
+  }
+
+  // ---------- About stats: count up from 0, once ----------
+  // The number in the HTML is the real value (shown without JS / reduced motion).
+  const counters = gsap.utils.toArray<HTMLElement>('[data-count]');
+  if (counters.length) {
+    const render = (el: HTMLElement, n: number, decimals: number) => {
+      el.textContent = n.toFixed(decimals) + el.dataset.suffix;
+    };
+    const count = (el: HTMLElement, onScreen: boolean) => {
+      const target = Number(el.dataset.count);
+      const decimals = (el.dataset.count!.split('.')[1] ?? '').length;
+      if (!onScreen) return render(el, target, decimals); // skipped past: real number straight away
+      const state = { n: 0 };
+      gsap.to(state, { n: target, duration: 1.4, ease: 'power2.out', onUpdate: () => render(el, state.n, decimals) });
+    };
+    for (const el of counters) render(el, 0, (el.dataset.count!.split('.')[1] ?? '').length);
+    onceReached(counters, count);
   }
 }
