@@ -18,19 +18,27 @@ type Job = {
 
 export const experience: Job[] = [
   {
-    role: 'Full-Stack Developer Intern',
-    company: 'Solution Cat Ltd.',
-    website: '', // TODO: company website URL
-    start: '2026-09',
-    end: '2026-12',
-    address: 'Panthapath, Dhaka 1215',
-    addressLink: 'https://maps.google.com/?q=Solution+Cat+Limited+Dhaka',
+    role: "Full-Stack Developer Intern",
+    company: "Solution Cat Ltd.",
+    website: "", // TODO: company website URL
+    start: "2026-09",
+    end: "2026-12",
+    address: "Panthapath, Dhaka 1215",
+    addressLink: "https://maps.google.com/?q=Solution+Cat+Limited+Dhaka",
     points: [
       // TODO: rewrite these in your own words
-      'Handled client web applications in PHP and Node.js.',
-      'Built and maintained client sites in WordPress and Framer.',
+      "Handled client web applications in PHP and Node.js.",
+      "Built and maintained client sites in WordPress and Framer.",
       "Rebuilt the company's old website in Astro and TypeScript.",
     ],
-    tags: ['PHP', 'Node.js', 'WordPress', 'Framer', 'Astro', 'TypeScript'],
+    tags: [
+      "TypeScript",
+      "JavaScript",
+      "PHP",
+      "Node.js",
+      "WordPress",
+      "Framer",
+      "Astro",
+    ],
   },
 ];
