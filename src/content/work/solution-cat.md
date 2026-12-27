@@ -11,9 +11,9 @@ highlights:
   - "TODO: Lighthouse mobile score, old → new"
   - Content Collections with schema-validated Markdown and MDX
   - GSAP scroll animations with reduced-motion fallbacks
-# cover: ../../assets/work/solution-cat/cover.webp
-# live: https://...vercel.app
-# repo: https://github.com/...
+cover: ../../assets/work/solution-cat/cover.webp
+live: https://solutioncat.vercel.app/
+repo: https://github.com/salman-sayeed/solutioncat-web
 featured: true
 order: 3
 draft: false
@@ -31,7 +31,7 @@ TODO: what was wrong with the old site (speed, mobile, hard to update).
 
 Static Astro site with view transitions · strict TypeScript · Tailwind CSS v4 with design tokens · GSAP + ScrollTrigger animations · content in schema-validated Markdown/MDX · forms with Web3Forms, intl-tel-input and Cloudflare Turnstile · self-hosted Plus Jakarta Sans · host-agnostic static build on Vercel.
 
-## Hard parts
+<!-- ## Hard parts
 
 TODO: 2–3 things that were genuinely hard.
 
@@ -41,4 +41,4 @@ TODO: Lighthouse before → after, page weight before → after.
 
 ## What I'd do next
 
-TODO
+TODO -->

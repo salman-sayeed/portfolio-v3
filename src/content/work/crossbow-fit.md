@@ -11,7 +11,7 @@ highlights:
   - Catalog, filters and search work without JavaScript
   - Order workflow with roles, call notes and an append-only audit log
   - Courier booking with Pathao, Steadfast and Carrybee
-# cover: ../../assets/work/crossbow-fit/cover.webp
+cover: ../../assets/work/crossbow-fit/cover.webp
 live: https://crossbowfit.studio/
 repo: https://github.com/salman-sayeed/crossbow-fit
 featured: true

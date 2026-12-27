@@ -11,9 +11,9 @@ highlights:
   - One-click save from any job posting
   - Encrypted Google Drive sync (AES-256-GCM)
   - Gmail status detection without the Gmail API
-# cover: ../../assets/work/applicliq/cover.webp
+cover: ../../assets/work/applicliq/cover.webp
 live: https://applicliq.pages.dev
-# repo: https://github.com/...
+repo: https://github.com/salman-sayeed/applicliq
 featured: true
 order: 2
 draft: false
@@ -34,18 +34,21 @@ Save a job from any posting in one click (Alt+Shift+S), with title, company, loc
 ## Hard parts
 
 ### Local-first, with encrypted sync
+
 Data lives in the browser. Optional sync encrypts it with a passphrase on your device (AES-256-GCM, Web Crypto only) before it reaches a hidden app folder in your own Google Drive, with a recovery code. TODO: what was tricky.
 
 ### Reading Gmail without the Gmail API
+
 When you open a rejection or interview email, a banner offers to update the matching job. Only the email you open is read, in the page, and nothing changes until you click. TODO: how you matched emails to jobs.
 
 ### One job, two sites
+
 The same job saved from two sites is spotted and merged. TODO: how duplicates are detected.
 
-## Results
+<!-- ## Results
 
 TODO: Firefox Add-ons users, ratings, anything real.
 
 ## What I'd do next
 
-TODO
+TODO -->
