@@ -3,7 +3,7 @@ title: Crossbow Fit
 summary: Online store and back office for a Bangladeshi clothing brand, built for phones on slow mobile data.
 type: client
 status: completed
-role: "TODO: your role"
+role: "Full-Stack Developer"
 year: "2026"
 categories: [web]
 stack: [Astro, TypeScript, Cloudflare Workers, D1, R2, Tailwind CSS, zod]
@@ -12,8 +12,8 @@ highlights:
   - Order workflow with roles, call notes and an append-only audit log
   - Courier booking with Pathao, Steadfast and Carrybee
 # cover: ../../assets/work/crossbow-fit/cover.webp
-# live: https://...
-# repo: https://github.com/...
+live: https://crossbowfit.studio/
+repo: https://github.com/salman-sayeed/crossbow-fit
 featured: true
 order: 1
 draft: false
@@ -36,18 +36,21 @@ It's built for local shoppers on phones and slow mobile data, and for a small te
 ## Hard parts
 
 ### Never trust the cart
+
 Totals, delivery and discounts always come from the database. TODO: how you did it.
 
 ### Couriers fail. The store shouldn't.
+
 Courier integrations sit behind timeouts and a circuit breaker. TODO: what broke first.
 
 ### An audit log nobody can edit
+
 Every admin action is logged, and the database enforces append-only. TODO: why it mattered.
 
-## Results
+<!-- ## Results
 
 TODO: Lighthouse mobile score, JS size on the product page, $0/month hosting.
 
 ## What I'd do next
 
-TODO: one or two honest sentences.
+TODO: one or two honest sentences. -->
